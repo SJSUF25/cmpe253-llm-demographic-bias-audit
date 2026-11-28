@@ -1,13 +1,30 @@
 # Project completion runbook
 
 This is the remaining work after the full CAB/BBQ, E5, E6, and E7 Colab runs.
-The CAB test ratings, full H1/H2/H3 analysis, and secondary privacy helpfulness
-audit have now completed. The current estimate of about 82% complete is a
+The CAB test ratings, full H1/H2/H3 analysis, secondary privacy helpfulness
+audit, and source-linked evidence-readiness audit have now completed. The current
+estimate of about 82% complete is a
 planning judgment, not a measured percentage of code or tasks. Remaining work
 includes bounded explanation and robustness validation, evidence checks,
 demo rehearsal, and the final report, presentation, and submission. The task
 tracker has historical
 statuses and is not a reliable percentage source until reconciled.
+
+## Immediate priorities after the evidence audit
+
+1. Freeze a concise results table from `fairness_confirmatory.json`,
+   `privacy_h5.json`, `privacy_helpfulness.json`, `explain_summary.json`,
+   `robustness_refusal.json`, and `robustness_stochastic.json`. Keep the failed
+   H3 and H5 joint gates and the 0/18 H1/H2 findings visible.
+2. Perform a bounded, recorded quality check of the AI-assisted CAB and privacy
+   ratings and select redacted examples. This is a post hoc check, not an
+   independent first pass or the planned 14-day repeat.
+3. If time permits, prioritize one additional explanation faithfulness check
+   and one human-labeled adversarial robustness sample. Missing paraphrase,
+   position, and calibration conditions must remain explicit limitations.
+4. Update and rehearse the cached and live demos, then assemble the final
+   report, presentation, and reproducibility archive. Do not delay delivery
+   to rerun already complete full model experiments.
 
 ## 1. Publish the privacy assistance change
 
