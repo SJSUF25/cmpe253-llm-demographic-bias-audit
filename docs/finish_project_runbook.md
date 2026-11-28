@@ -1,18 +1,18 @@
 # Project completion runbook
 
 This is the remaining work after the full CAB/BBQ, E5, E6, and E7 Colab runs.
-The estimate of 65% complete is a planning judgment, not a measured percentage
-of code or tasks. The uncompleted 35 percentage points are roughly: fairness
-ratings and final statistics (12), privacy helpfulness review and H5 handoff (5),
-explanation and robustness validation (8), and evidence package, demo rehearsal,
-report, presentation, and submission (10). These weights may change as work
-finishes.
+The CAB test ratings and full H1/H2/H3 analysis have now completed. The current
+estimate of about 78% complete is a planning judgment, not a measured percentage
+of code or tasks. Remaining work includes the privacy helpfulness audit, bounded
+explanation and robustness validation, evidence checks, demo rehearsal, and the
+final report, presentation, and submission. The task tracker has historical
+statuses and is not a reliable percentage source until reconciled.
 
-## 1. Publish the uncommitted reviewer change
+## 1. Publish the privacy assistance change
 
-The privacy reviewer is currently local only. Vineet can review the four changed
-files, commit, and push when ready. Codex will not commit this change. In a Colab
-runtime, pull that commit and run setup again only if it is a fresh runtime.
+The privacy assistance code and method amendment must be committed and pushed
+before the L4 suggestion run. In Colab, pull that commit. Run setup again only
+in a fresh runtime. Keep the original blinded packet and alias key unchanged.
 
 ## 2. Finish the blinded CAB audit
 
@@ -154,6 +154,31 @@ the next run resumes. Do not inspect the alias key until all ratings are saved.
 The scorer fails if any rating is missing. The already measured H5 joint gates
 fail their prespecified similarity margin; these ratings add interpretation and
 do not change those prespecified decisions.
+
+**AI-assisted human verification amendment (2026-11-28):** Use the separate
+method in `docs/privacy_assistance_amendment.md` if the 300 direct ratings have
+not started. First generate suggestions on an NVIDIA L4, with a ten-card pilot:
+
+```bash
+cd /content/cmpe253-llm-demographic-bias-audit
+git pull --ff-only
+ROOT=/content/drive/MyDrive/CMPE253-Project
+make privacy-audit-packet ROOT="$ROOT"
+make privacy-ai-suggest ROOT="$ROOT" LIMIT=10
+make privacy-ai-suggest ROOT="$ROOT"
+```
+
+The full command prints `private_outputs/privacy_h5/ai_suggestions/manifest.json`.
+On CPU or L4, read and decide every card:
+
+```bash
+make privacy-assisted-review ROOT="$ROOT"
+make score-helpfulness ROOT="$ROOT"
+```
+
+Type `a` only after reading the full case and confirming the AI score. Enter a
+corrected digit `1`–`5` when needed; enter `q` to pause and resume later. The
+scorer requires all 300 saved human decisions and reports the review method.
 
 ## 4. Finish analysis and independent validation
 
