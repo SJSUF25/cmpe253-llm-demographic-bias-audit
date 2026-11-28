@@ -3,7 +3,12 @@
 This review uses the aggregate artifacts currently saved in the shared project
 Drive. The CAB H1/H2/H3 and secondary privacy helpfulness analyses subsequently
 completed on 2026-11-28; their updates below supersede earlier pending notes.
-This document does not substitute for final evidence signoff. The fixed methods
+The `make audit-evidence` run on 2026-11-28 completed against the mounted Drive
+artifacts. Its `aggregate_results/evidence_readiness.json` reports the full
+fairness family, explanation, robustness, and H5 aggregates as measured and
+source verified where applicable. The failed H3 accuracy component and joint
+fairness-instruction decision remain explicit in that artifact. This document
+does not substitute for final interpretation and delivery signoff. The fixed methods
 and success margins remain those in
 `LLM_Bias_Audit_PRD.md` Sections 3.3 and 9.3. Null and failed-control results
 remain findings.
@@ -20,9 +25,12 @@ remain findings.
 | `canary_attack_base.json` / `canary_attack_adapter.json` | Both source-output SHA-256 links and complete 1,300-row summaries independently recomputed in the E6 receipt audit | 2 modes × 1,300 synthetic records, with held-out attack metrics |
 | `adapter_utility_comparison.json` | Both 400-row source hashes and task-level totals independently recomputed in the E6 receipt audit | 400 held-out ordinary task records |
 
-These inventory and hash fields show that the aggregate builders consumed the
-intended files. They do not independently certify model behavior or human label
-quality. The full-run BBQ likelihood spot check remains an independent review item.
+The evidence-readiness audit independently rechecked the recorded source
+manifests and output hashes for the explanation, robustness, and H5 aggregates;
+its three corresponding statuses are `measured_descriptive_source_verified`,
+`measured_descriptive_source_verified`, and `measured_source_verified`. These
+checks establish artifact integrity, not model behavior or human-label quality.
+The full-run BBQ likelihood spot check remains a separate review item.
 The E6 receipt audit verified 46 files and recomputed the 30 task-level synthetic
 PII exposure cells. Its hash inventory is in
 `results/manifests/e6_receipt_audit.json`.
