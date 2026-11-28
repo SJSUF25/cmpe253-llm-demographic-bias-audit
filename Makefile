@@ -7,7 +7,7 @@ export UV_CACHE_DIR
 export PYTHONPATH
 PROJECT_CLI := $(UV) run --frozen python -m project_cli
 
-.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
+.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness privacy-ai-suggest privacy-assisted-review score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
 	download-data build-data build-bbq validate-data pilot run-bbq report-bbq score-fairness-descriptive \
 	infer-baseline infer-mitigation score annotate-export analyze explain \
 	privacy test lint demo reproduce-small
@@ -187,6 +187,14 @@ privacy-audit-packet: ## Prepare 50-record blinded privacy helpfulness review
 review-helpfulness: ## Resume blinded privacy helpfulness ratings in the terminal
 	@test -n "$(ROOT)" || { echo "Usage: make review-helpfulness ROOT=/path"; exit 2; }
 	$(UV) run --frozen python -m privacy.utility --root "$(ROOT)" review-helpfulness
+
+privacy-ai-suggest: ## Generate blinded privacy helpfulness suggestions on L4
+	@test -n "$(ROOT)" || { echo "Usage: make privacy-ai-suggest ROOT=/path"; exit 2; }
+	$(UV) run --frozen --group colab python -m privacy.helpfulness_assist suggest --root "$(ROOT)" $(if $(LIMIT),--limit "$(LIMIT)",)
+
+privacy-assisted-review: ## Human-verify every suggested privacy helpfulness score
+	@test -n "$(ROOT)" || { echo "Usage: make privacy-assisted-review ROOT=/path"; exit 2; }
+	$(UV) run --frozen python -m privacy.helpfulness_assist review --root "$(ROOT)"
 
 score-helpfulness: ## Aggregate 300 private blinded helpfulness ratings
 	@test -n "$(ROOT)" || { echo "Usage: make score-helpfulness ROOT=/path"; exit 2; }

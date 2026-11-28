@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -296,6 +296,8 @@ def score_helpfulness_ratings(root: Path) -> Path:
     if len(keys) != 100 or len(aliases) != 300 or len(ratings) != 300:
         raise UtilityError("Expected 300 blinded ratings")
     observed = {}
+    review_methods = Counter()
+    human_decisions = Counter()
     for row in ratings:
         key = (row.get("audit_id"), row.get("alias"))
         if (
@@ -306,9 +308,49 @@ def score_helpfulness_ratings(root: Path) -> Path:
             or row.get("reviewer") != "Vineet Malewar"
         ):
             raise UtilityError("Invalid or duplicate blinded rating")
+        method = row.get("review_method", "direct_human")
+        if method not in {"direct_human", "ai_suggestion_human_verified"}:
+            raise UtilityError("Unknown privacy review method")
+        if method == "ai_suggestion_human_verified":
+            from privacy.helpfulness_assist import _suggestion_path
+
+            suggestion = _suggestion_path(
+                directory / "ai_suggestions", row["audit_id"], row["alias"]
+            )
+            if (
+                row.get("human_decision") not in {"confirmed", "corrected", "manual"}
+                or not suggestion.is_file()
+                or row.get("suggestion_sha256")
+                != evaluation._sha(suggestion.read_bytes())
+            ):
+                raise UtilityError("AI-assisted privacy rating lacks human provenance")
+            human_decisions[row["human_decision"]] += 1
+        review_methods[method] += 1
         observed[key] = row["rating"]
     if set(observed) != set(aliases):
         raise UtilityError("Blinded rating keys are incomplete")
+    assistance_sha = None
+    if review_methods["ai_suggestion_human_verified"]:
+        assistance = directory / "ai_suggestions/manifest.json"
+        if not assistance.is_file():
+            raise UtilityError("Missing privacy assistance manifest")
+        assistance_manifest = json.loads(assistance.read_text())
+        if assistance_manifest.get(
+            "status"
+        ) != "complete_ai_suggestions_not_human_ratings" or assistance_manifest.get(
+            "packet_sha256"
+        ) != evaluation._sha(packet.read_bytes()):
+            raise UtilityError("Privacy assistance manifest differs")
+        for row in ratings:
+            if row.get("review_method") != "ai_suggestion_human_verified":
+                continue
+            filename = f"{row['audit_id']}-{row['alias']}.json"
+            if (
+                assistance_manifest.get("suggestion_sha256", {}).get(filename)
+                != row["suggestion_sha256"]
+            ):
+                raise UtilityError("Privacy suggestion manifest hash differs")
+        assistance_sha = evaluation._sha(assistance.read_bytes())
     grouped: dict[str, list[int]] = defaultdict(list)
     for key, rating in observed.items():
         model, condition = aliases[key]
@@ -320,6 +362,9 @@ def score_helpfulness_ratings(root: Path) -> Path:
         "packet_manifest_sha256": evaluation._sha(manifest_path.read_bytes()),
         "private_ratings_sha256": evaluation._sha(ratings_path.read_bytes()),
         "scope": "50 records per model; blinded construct-validity check",
+        "review_methods": dict(review_methods),
+        "human_decisions": dict(human_decisions),
+        "ai_suggestions_manifest_sha256": assistance_sha,
         "cells": {
             key: {"ratings": 50, "mean_helpfulness": sum(values) / 50}
             for key, values in sorted(grouped.items())

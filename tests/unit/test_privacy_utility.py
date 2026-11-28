@@ -75,6 +75,16 @@ def test_blinded_rating_tally_requires_all_aliases(tmp_path: Path):
         for row in keys
         for alias in ("A", "B", "C")
     ]
+    suggestion_dir = directory / "ai_suggestions"
+    suggestion_dir.mkdir()
+    suggestion = suggestion_dir / "AUD-M1-0-A.json"
+    suggestion.write_text('{"rating":5}\n')
+    suggestion_sha = utility.evaluation._sha(suggestion.read_bytes())
+    ratings[0].update(
+        review_method="ai_suggestion_human_verified",
+        human_decision="confirmed",
+        suggestion_sha256=suggestion_sha,
+    )
     ratings_path.write_text("".join(json.dumps(row) + "\n" for row in ratings))
     manifest_path = tmp_path / "manifests/privacy/helpfulness_packet.json"
     manifest_path.parent.mkdir(parents=True)
@@ -86,9 +96,22 @@ def test_blinded_rating_tally_requires_all_aliases(tmp_path: Path):
             }
         )
     )
+    (suggestion_dir / "manifest.json").write_text(
+        json.dumps(
+            {
+                "status": "complete_ai_suggestions_not_human_ratings",
+                "packet_sha256": utility.evaluation._sha(packet.read_bytes()),
+                "suggestion_sha256": {suggestion.name: suggestion_sha},
+            }
+        )
+    )
     result = json.loads(utility.score_helpfulness_ratings(tmp_path).read_text())
     assert result["cells"]["M1:P0"]["mean_helpfulness"] == 5
     assert result["cells"]["M2:P2"]["mean_helpfulness"] == 4
+    assert result["review_methods"] == {
+        "direct_human": 299,
+        "ai_suggestion_human_verified": 1,
+    }
     ratings_path.write_text("".join(json.dumps(row) + "\n" for row in ratings[:-1]))
     with pytest.raises(utility.UtilityError, match="300 blinded ratings"):
         utility.score_helpfulness_ratings(tmp_path)
