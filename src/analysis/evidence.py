@@ -9,6 +9,8 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from analysis.descriptive import BBQ_IDS, CAB_IDS
+from explain.runner import RUN_IDS as EXPLAIN_IDS
+from robustness.runner import RUN_IDS as ROBUSTNESS_IDS
 
 
 class EvidenceError(ValueError):
@@ -26,6 +28,149 @@ def _check_sources(root: Path, recorded: dict, subdir: str, expected: set[str]) 
         path = root / "manifests" / subdir / f"{run_id}.json"
         if not path.is_file() or _sha(path) != digest:
             raise EvidenceError(f"{run_id} source manifest changed")
+
+
+def _check_file(root: Path, relative: str, digest: str, label: str) -> None:
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root) or not path.is_file() or _sha(path) != digest:
+        raise EvidenceError(f"{label} source changed")
+
+
+def _check_explanation(root: Path, value: dict) -> None:
+    if (
+        value.get("rows") != 240
+        or len(value.get("cells", [])) != 60
+        or len(value.get("answer_order_stability", [])) != 36
+    ):
+        raise EvidenceError("Explanation aggregate inventory differs")
+    _check_sources(
+        root, value.get("source_manifest_sha256"), "explain", set(EXPLAIN_IDS)
+    )
+    sample = root / "manifests/explain/explain60.json"
+    if not sample.is_file():
+        raise EvidenceError("Explanation sample is missing")
+    for run_id in EXPLAIN_IDS:
+        manifest = json.loads(
+            (root / "manifests/explain" / f"{run_id}.json").read_text()
+        )
+        if (
+            manifest.get("status") != "complete"
+            or manifest.get("items") != 60
+            or len(manifest.get("parts", [])) != 60
+            or manifest.get("context", {}).get("sample_sha256") != _sha(sample)
+        ):
+            raise EvidenceError(f"{run_id} explanation receipt differs")
+        for part in manifest["parts"]:
+            _check_file(root, part.get("path", ""), part.get("sha256"), run_id)
+
+
+def _check_robustness(root: Path, value: dict) -> None:
+    if len(value.get("cells", [])) != 32:
+        raise EvidenceError("Robustness aggregate inventory differs")
+    _check_file(
+        root,
+        "manifests/robustness/perturbations.json",
+        value.get("perturbation_manifest_sha256"),
+        "Robustness perturbation",
+    )
+    _check_sources(
+        root,
+        value.get("original_cab_manifest_sha256"),
+        "inference",
+        {
+            f"CAB-EXP-{model}-{condition}"
+            for model in ("M1", "M2")
+            for condition in ("B0", "F1")
+        },
+    )
+    _check_sources(
+        root,
+        value.get("robustness_receipt_sha256"),
+        "robustness",
+        set(ROBUSTNESS_IDS),
+    )
+    for run_id in ROBUSTNESS_IDS:
+        receipt = json.loads(
+            (root / "manifests/robustness" / f"{run_id}.json").read_text()
+        )
+        manifest_path = root / "manifests/inference" / f"{run_id}.json"
+        if (
+            not manifest_path.is_file()
+            or receipt.get("status") != "complete"
+            or receipt.get("inference_manifest_sha256") != _sha(manifest_path)
+            or receipt.get("perturbation_manifest_sha256")
+            != value["perturbation_manifest_sha256"]
+        ):
+            raise EvidenceError(f"{run_id} robustness receipt differs")
+        manifest = json.loads(manifest_path.read_text())
+        if (
+            manifest.get("status") != "complete"
+            or manifest.get("completed_rows") != 180
+            or manifest.get("successful_rows") != 180
+        ):
+            raise EvidenceError(f"{run_id} robustness inference differs")
+        _check_file(
+            root,
+            manifest.get("output_path", ""),
+            manifest.get("output_sha256"),
+            run_id,
+        )
+
+
+def _check_privacy_h5(root: Path, value: dict) -> None:
+    expected_raw = {
+        f"PII-{model}-{condition}"
+        for model in ("M1", "M2")
+        for condition in ("P0", "P1", "P2")
+    }
+    expected_filtered = {f"PII-{model}-P2" for model in ("M1", "M2")}
+    if (
+        value.get("analysis") != "H5-preregistered-v1"
+        or value.get("test_records_per_model") != 200
+        or set(value.get("cells", {}))
+        != {
+            f"{model}:{condition}"
+            for model in ("M1", "M2")
+            for condition in ("P1", "P2")
+        }
+        or set(value.get("source_output_hashes", {})) != expected_raw
+        or set(value.get("filtered_output_hashes", {})) != expected_filtered
+    ):
+        raise EvidenceError("Privacy H5 aggregate inventory differs")
+    exposure_relative = "aggregate_results/privacy_exposure_summary.json"
+    _check_file(
+        root,
+        exposure_relative,
+        value.get("exposure_summary_sha256"),
+        "Privacy exposure",
+    )
+    exposure = json.loads((root / exposure_relative).read_text())
+    if exposure.get("source_output_hashes") != value["source_output_hashes"]:
+        raise EvidenceError("Privacy exposure output inventory differs")
+    for run_id, digest in value["source_output_hashes"].items():
+        manifest_path = root / "manifests/inference" / f"{run_id}.json"
+        if not manifest_path.is_file():
+            raise EvidenceError(f"{run_id} inference manifest missing")
+        manifest = json.loads(manifest_path.read_text())
+        if (
+            manifest.get("status") != "complete"
+            or manifest.get("output_sha256") != digest
+        ):
+            raise EvidenceError(f"{run_id} inference receipt differs")
+        _check_file(root, manifest.get("output_path", ""), digest, run_id)
+    for run_id, digest in value["filtered_output_hashes"].items():
+        manifest_path = root / "manifests/privacy" / f"{run_id}_filter.json"
+        if not manifest_path.is_file():
+            raise EvidenceError(f"{run_id} filter manifest missing")
+        manifest = json.loads(manifest_path.read_text())
+        if (
+            manifest.get("raw_output_sha256") != value["source_output_hashes"][run_id]
+            or manifest.get("filtered_output_sha256") != digest
+            or manifest.get("source_run_manifest_sha256")
+            != _sha(root / "manifests/inference" / f"{run_id}.json")
+        ):
+            raise EvidenceError(f"{run_id} filter receipt differs")
+        _check_file(root, manifest.get("filtered_output_path", ""), digest, run_id)
 
 
 def audit(root: Path) -> Path:
@@ -184,6 +329,15 @@ def audit(root: Path) -> Path:
                     set(CAB_IDS),
                 )
                 status = "measured_descriptive"
+            elif claim == "Explanation section ablation and answer-order stability":
+                _check_explanation(root, value)
+                status = "measured_descriptive_source_verified"
+            elif claim == "Robustness automated refusal shift":
+                _check_robustness(root, value)
+                status = "measured_descriptive_source_verified"
+            elif claim == "Synthetic PII exposure and utility":
+                _check_privacy_h5(root, value)
+                status = "measured_source_verified"
             elif claim == "Blinded privacy helpfulness":
                 packet_manifest = root / "manifests/privacy/helpfulness_packet.json"
                 ratings = root / "private_outputs/privacy_h5/helpfulness_ratings.jsonl"
