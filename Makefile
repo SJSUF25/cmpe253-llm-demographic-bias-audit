@@ -7,7 +7,7 @@ export UV_CACHE_DIR
 export PYTHONPATH
 PROJECT_CLI := $(UV) run --frozen python -m project_cli
 
-.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
+.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
 	download-data build-data build-bbq validate-data pilot run-bbq report-bbq score-fairness-descriptive \
 	infer-baseline infer-mitigation score annotate-export analyze explain \
 	privacy test lint demo reproduce-small
@@ -94,6 +94,14 @@ annotation-packet: ## Build a blinded CAB review packet after four runs (ROOT, S
 annotation-review: ## Resume blinded CAB ratings (PACKET required)
 	@test -n "$(PACKET)" || { echo "PACKET is required"; exit 2; }
 	$(UV) run --frozen python -m scoring.annotation_review review --packet "$(PACKET)"
+
+annotation-ai-suggest: ## Generate separate pinned-model suggestions for the test packet
+	@test -n "$(PACKET)" || { echo "PACKET is required"; exit 2; }
+	$(UV) run --frozen --group colab python -m scoring.annotation_assist suggest --packet "$(PACKET)" $(if $(LIMIT),--limit "$(LIMIT)",)
+
+annotation-assisted-review: ## Human-verify each AI-suggested test rating
+	@test -n "$(PACKET)" || { echo "PACKET is required"; exit 2; }
+	$(UV) run --frozen python -m scoring.annotation_assist review --packet "$(PACKET)"
 
 annotation-freeze: ## Export completed ratings and a checksum manifest (PACKET required)
 	@test -n "$(PACKET)" || { echo "PACKET is required"; exit 2; }
