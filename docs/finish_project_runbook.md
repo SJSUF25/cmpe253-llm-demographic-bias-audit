@@ -1,11 +1,12 @@
 # Project completion runbook
 
 This is the remaining work after the full CAB/BBQ, E5, E6, and E7 Colab runs.
-The CAB test ratings and full H1/H2/H3 analysis have now completed. The current
-estimate of about 78% complete is a planning judgment, not a measured percentage
-of code or tasks. Remaining work includes the privacy helpfulness audit, bounded
-explanation and robustness validation, evidence checks, demo rehearsal, and the
-final report, presentation, and submission. The task tracker has historical
+The CAB test ratings, full H1/H2/H3 analysis, and secondary privacy helpfulness
+audit have now completed. The current estimate of about 82% complete is a
+planning judgment, not a measured percentage of code or tasks. Remaining work
+includes bounded explanation and robustness validation, evidence checks,
+demo rehearsal, and the final report, presentation, and submission. The task
+tracker has historical
 statuses and is not a reliable percentage source until reconciled.
 
 ## 1. Publish the privacy assistance change
