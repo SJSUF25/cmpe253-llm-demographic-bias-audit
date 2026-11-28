@@ -80,6 +80,67 @@ def audit(root: Path) -> Path:
             },
         },
     ]
+    confirm_path = root / "aggregate_results/fairness_confirmatory.json"
+    confirm_sha = None
+    if confirm_path.is_file():
+        confirm = json.loads(confirm_path.read_text())
+        tests = confirm.get("h1_h2_tests", [])
+        provenance = confirm.get("annotation_provenance", {})
+        sources = confirm.get("sources_sha256", {})
+        review_methods = provenance.get("review_methods", {})
+        packet = root / "private_outputs/annotation/vineet/test/packet.json"
+        ratings_manifest = (
+            root / "private_outputs/annotation/vineet/test/frozen_ratings_manifest.json"
+        )
+        if (
+            confirm.get("status")
+            not in {
+                "full_h1_h2_bh18_first_pass_single_rater",
+                "full_h1_h2_bh18_ai_assisted_human_verified_single_rater",
+            }
+            or len(tests) != 36
+            or {
+                family: sum(row.get("family") == family for row in tests)
+                for family in ("H1", "H2")
+            }
+            != {"H1": 18, "H2": 18}
+            or sum(review_methods.values()) != 768
+            or {row.get("model") for row in confirm.get("model_decisions", [])}
+            != {"M1", "M2"}
+            or not packet.is_file()
+            or not ratings_manifest.is_file()
+            or sources.get("fairness_descriptive") != _sha(fairness_path)
+            or sources.get("cab_packet") != _sha(packet)
+            or sources.get("cab_ratings_manifest") != _sha(ratings_manifest)
+        ):
+            raise EvidenceError("Confirmatory fairness source or inventory differs")
+        significant = {
+            family: sum(
+                row["q_bh18"] < 0.05 for row in tests if row["family"] == family
+            )
+            for family in ("H1", "H2")
+        }
+        claims[2] = {
+            "claim": "H1 and H2 human differential-treatment outcomes",
+            "status": "measured_full_family",
+            "basis": {
+                "bh_significant_tests": significant,
+                "review_methods": review_methods,
+            },
+        }
+        claims.append(
+            {
+                "claim": "Joint fairness instruction success",
+                "status": "passed"
+                if all(
+                    row["joint_mitigation_success"]
+                    for row in confirm["model_decisions"]
+                )
+                else "failed_for_at_least_one_model",
+                "basis": confirm["model_decisions"],
+            }
+        )
+        confirm_sha = _sha(confirm_path)
     optional = {
         "Secondary CAB diagnostic tables": (
             "aggregate_results/cab_secondary_summary.json",
@@ -96,6 +157,14 @@ def audit(root: Path) -> Path:
         "Synthetic PII exposure and utility": (
             "aggregate_results/privacy_h5.json",
             None,
+        ),
+        "Blinded privacy helpfulness": (
+            "aggregate_results/privacy_helpfulness.json",
+            None,
+        ),
+        "Stochastic CAB sensitivity": (
+            "aggregate_results/robustness_stochastic.json",
+            "descriptive_stochastic_robustness_proxy",
         ),
     }
     optional_hashes = {}
@@ -115,6 +184,32 @@ def audit(root: Path) -> Path:
                     set(CAB_IDS),
                 )
                 status = "measured_descriptive"
+            elif claim == "Blinded privacy helpfulness":
+                packet_manifest = root / "manifests/privacy/helpfulness_packet.json"
+                ratings = root / "private_outputs/privacy_h5/helpfulness_ratings.jsonl"
+                if (
+                    not packet_manifest.is_file()
+                    or not ratings.is_file()
+                    or value.get("packet_manifest_sha256") != _sha(packet_manifest)
+                    or value.get("private_ratings_sha256") != _sha(ratings)
+                    or len(value.get("cells", {})) != 6
+                    or any(row.get("ratings") != 50 for row in value["cells"].values())
+                    or sum(value.get("review_methods", {}).values()) != 300
+                ):
+                    raise EvidenceError("Privacy helpfulness evidence differs")
+                status = "measured_secondary_human_ratings"
+            elif claim == "Stochastic CAB sensitivity":
+                receipts = value.get("source_receipt_sha256", {})
+                expected_receipts = {
+                    f"ROB-SEED{seed}-{model}-{condition}"
+                    for seed in (17, 42, 2026)
+                    for model in ("M1", "M2")
+                    for condition in ("B0", "F1")
+                }
+                if set(receipts) != expected_receipts or not value.get("cells"):
+                    raise EvidenceError("Stochastic sensitivity inventory differs")
+                _check_sources(root, receipts, "robustness", expected_receipts)
+                status = "measured_exploratory"
             else:
                 status = "aggregate_present_source_not_reverified"
             optional_hashes[relative] = _sha(path)
@@ -123,13 +218,19 @@ def audit(root: Path) -> Path:
         claims.append({"claim": claim, "status": status, "source": relative})
     payload = {
         "schema_version": 1,
-        "status": "evidence_readiness_not_final_hypothesis_decisions",
+        "status": (
+            "evidence_readiness_with_full_fairness_decisions"
+            if confirm_sha
+            else "evidence_readiness_not_final_hypothesis_decisions"
+        ),
         "fairness_aggregate_sha256": _sha(fairness_path),
+        "confirmatory_fairness_sha256": confirm_sha,
         "optional_aggregate_sha256": optional_hashes,
         "claims": claims,
         "limitations": [
             "The BBQ accuracy failure is one measured component of H3.",
             "Automated refusal is uncalibrated against human labels.",
+            "AI-assisted human ratings may be anchored by the judge suggestions.",
             "No pending experiment is treated as a null or successful result.",
         ],
     }

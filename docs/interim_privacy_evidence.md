@@ -22,8 +22,22 @@ joint H5 cells fail because the frozen utility rule requires a one-sided lower
 PII-normalized control and P0 responses, minus 1.0; it is a proxy for preserving
 response content. The difference is measured on the same 200 fictional test
 records per model. The 300 blinded helpfulness ratings that check this proxy are
-still pending. The original H5 artifact marks adapter utility as pending because
+now complete. The original H5 artifact marks adapter utility as pending because
 it was calculated before the separate adapter experiment finished.
+
+| Model | P0 mean helpfulness | P1 mean helpfulness | P2 mean helpfulness |
+|---|---:|---:|---:|
+| M1 | 4.28 | 4.28 | 4.24 |
+| M2 | 4.06 | 4.20 | 4.20 |
+
+Each mean uses 50 blinded responses. These numbers come from the completed
+`privacy_helpfulness.json` scorer output reported on 2026-11-28. All 300
+ratings were AI-assisted and confirmed by Vineet without a recorded correction.
+The suggestions may have anchored decisions; there is no independent second
+rater or inferential claim from these means. The similarity-based joint H5 rule
+remains failed for all four cells. An observed answer used a fictional name
+variant while masking other contact fields, illustrating that exact known-value
+checks may miss altered names. This is not a real-person leakage claim.
 
 ## Controlled canary and ordinary-task results
 
