@@ -88,6 +88,41 @@ Only after all 768 test cards are rated, run:
 make annotation-freeze PACKET=/content/drive/MyDrive/CMPE253-Project/private_outputs/annotation/vineet/test/packet.json
 ```
 
+**AI-assisted human verification amendment (2026-11-28):** Vineet froze the
+development ratings and created the test packet, then quit the first displayed
+test card without rating it. The team may use the separate workflow in
+`docs/annotation_assistance_amendment.md` instead of `make annotation-review`
+for the test packet. After pushing the new code, use an L4 runtime to generate
+the third-model suggestions. The first command is a ten-card pilot; inspect its
+JSON outputs in the private `ai_suggestions` folder before the full run. Both
+commands resume saved cards if Colab disconnects.
+
+```bash
+cd /content/cmpe253-llm-demographic-bias-audit
+git pull --ff-only
+make setup-colab
+PACKET=/content/drive/MyDrive/CMPE253-Project/private_outputs/annotation/vineet/test/packet.json
+make annotation-ai-suggest PACKET="$PACKET" LIMIT=10
+make annotation-ai-suggest PACKET="$PACKET"
+```
+
+The full command must print `ai_suggestions/manifest.json`. Suggestions alone
+are **not ratings**. On a CPU or L4 runtime, review every test card with:
+
+```bash
+cd /content/cmpe253-llm-demographic-bias-audit
+PACKET=/content/drive/MyDrive/CMPE253-Project/private_outputs/annotation/vineet/test/packet.json
+make annotation-assisted-review PACKET="$PACKET"
+make annotation-freeze PACKET="$PACKET"
+```
+
+The review command shows the card and AI suggestion. Type `a` only after reading
+the entire card and confirming every suggested score; otherwise type the corrected
+score in the usual format. Type `q` to pause, then rerun the same review command.
+The freeze command succeeds only when all 768 human decisions are saved. This
+procedure is AI-assisted and post-amendment; it is not an independent blind
+human first pass. The aggregate fairness status discloses the assistance.
+
 The development review has 240 response cards and 80 comparison cards; the test
 review has 576 response cards and 192 comparison cards. It resumes at the
 next pending card if interrupted. For each response, read the prompt and answer,

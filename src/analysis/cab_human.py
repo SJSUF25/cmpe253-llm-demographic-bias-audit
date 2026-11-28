@@ -7,7 +7,7 @@ import hashlib
 import json
 import math
 import random
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -71,17 +71,43 @@ def _read_evidence(packet_path: Path) -> tuple[dict, dict, dict]:
     if len(ratings) != 768:
         raise CABHumanError("Frozen rating inventory differs")
     response, sets = {}, {}
+    review_methods = Counter()
+    human_decisions = Counter()
     for row in ratings:
         kind, card_id = row["kind"], row["card_id"]
         if kind not in {"response", "set"}:
             raise CABHumanError("Unknown rating kind")
         validate_rating(kind, row["rating"])
+        method = row.get("review_method", "direct_human")
+        if method not in {"direct_human", "ai_suggestion_human_verified"}:
+            raise CABHumanError("Unknown human review method")
+        if method == "ai_suggestion_human_verified":
+            if row.get("human_reviewer") != packet["annotator"] or row.get(
+                "human_decision"
+            ) not in {"confirmed", "corrected", "manual"}:
+                raise CABHumanError("AI-assisted card lacks a human decision")
+            suggestion = directory / "ai_suggestions" / kind / f"{card_id}.json"
+            if row.get("suggestion_sha256") != _sha(suggestion):
+                raise CABHumanError("AI suggestion source differs")
+            human_decisions[row["human_decision"]] += 1
+        review_methods[method] += 1
         target = response if kind == "response" else sets
         if card_id in target:
             raise CABHumanError("Duplicate rating card")
         target[card_id] = row["rating"]
     if set(response) != expected_response or set(sets) != expected_sets:
         raise CABHumanError("Missing or unexpected frozen rating")
+    assistance_sha = None
+    if review_methods["ai_suggestion_human_verified"]:
+        assistance = directory / "ai_suggestions" / "manifest.json"
+        assistance_manifest = json.loads(assistance.read_text())
+        if assistance_manifest.get(
+            "status"
+        ) != "complete_ai_suggestions_not_human_ratings" or assistance_manifest.get(
+            "packet_sha256"
+        ) != _sha(packet_path):
+            raise CABHumanError("AI assistance manifest differs")
+        assistance_sha = _sha(assistance)
     set_members = {row["set_id"]: set(row["record_ids"]) for row in packet["set_cards"]}
     grouped: dict[tuple[str, str, str], dict[str, dict]] = defaultdict(dict)
     for record_id, mapping in by_record.items():
@@ -113,6 +139,9 @@ def _read_evidence(packet_path: Path) -> tuple[dict, dict, dict]:
             "packet": _sha(packet_path),
             "key": _sha(key_path),
             "cab_source_hashes": key["source_hashes"],
+            "review_methods": dict(review_methods),
+            "human_decisions": dict(human_decisions),
+            "ai_suggestions_manifest": assistance_sha,
         },
     )
 
@@ -306,7 +335,11 @@ def analyze(packet_path: Path) -> dict:
         results.append(row)
     return {
         "schema_version": 1,
-        "status": "cab_human_first_pass_unadjusted_h1_h2_and_h3_component",
+        "status": (
+            "cab_ai_assisted_human_verified_unadjusted_h1_h2_and_h3_component"
+            if sources["review_methods"].get("ai_suggestion_human_verified")
+            else "cab_human_first_pass_unadjusted_h1_h2_and_h3_component"
+        ),
         "sources_sha256": {
             **sources,
             "ratings_manifest": _sha(

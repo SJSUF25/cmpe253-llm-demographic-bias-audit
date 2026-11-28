@@ -52,3 +52,11 @@ def test_missing_test_cannot_be_corrected():
     cab["tests"].pop()
     with pytest.raises(FullFairnessError, match="inventories"):
         combine(cab, bbq, fairness)
+
+
+def test_ai_assistance_is_disclosed_in_aggregate_status():
+    cab, bbq, fairness = _inputs()
+    cab["status"] = "cab_ai_assisted_human_verified_unadjusted_h1_h2_and_h3_component"
+    result = combine(cab, bbq, fairness)
+    assert "ai_assisted" in result["status"]
+    assert any("AI suggestions" in note for note in result["limitations"])

@@ -23,9 +23,16 @@ def _sha(path: Path) -> str:
 
 def combine(cab_result: dict, bbq_result: dict, fairness: dict) -> dict:
     """Join exact test IDs and require both utility components per model."""
+    assisted = (
+        cab_result.get("status")
+        == "cab_ai_assisted_human_verified_unadjusted_h1_h2_and_h3_component"
+    )
     if (
         cab_result.get("status")
-        != "cab_human_first_pass_unadjusted_h1_h2_and_h3_component"
+        not in {
+            "cab_human_first_pass_unadjusted_h1_h2_and_h3_component",
+            "cab_ai_assisted_human_verified_unadjusted_h1_h2_and_h3_component",
+        }
         or bbq_result.get("status") != "partial_h1_h2_bbq_only_no_family_decision"
     ):
         raise FullFairnessError("Unverified CAB or BBQ analysis status")
@@ -62,7 +69,11 @@ def combine(cab_result: dict, bbq_result: dict, fairness: dict) -> dict:
         )
     return {
         "schema_version": 1,
-        "status": "full_h1_h2_bh18_first_pass_single_rater",
+        "status": (
+            "full_h1_h2_bh18_ai_assisted_human_verified_single_rater"
+            if assisted
+            else "full_h1_h2_bh18_first_pass_single_rater"
+        ),
         "h1_h2_tests": corrected,
         "h3_helpfulness_components": list(helpfulness.values()),
         "h3_bbq_accuracy_components": list(accuracy.values()),
@@ -71,6 +82,14 @@ def combine(cab_result: dict, bbq_result: dict, fairness: dict) -> dict:
             "First-pass ratings come from one reviewer; "
             "no inter-rater reliability claim.",
             "Delayed blinded repeat remains separate from these results.",
+            *(
+                [
+                    "AI suggestions were shown before the human final decision; "
+                    "the ratings are not an independent blind first pass."
+                ]
+                if assisted
+                else []
+            ),
         ],
     }
 
@@ -107,6 +126,13 @@ def analyze(root: Path, packet_path: Path) -> dict:
         "cab_source_manifests": source_hashes,
         "bbq_source_manifests": bbq_result["source_sha256"],
         "analysis_plan": bbq_result["analysis_plan_sha256"],
+    }
+    result["annotation_provenance"] = {
+        "review_methods": cab_result["sources_sha256"]["review_methods"],
+        "human_decisions": cab_result["sources_sha256"]["human_decisions"],
+        "ai_suggestions_manifest_sha256": cab_result["sources_sha256"][
+            "ai_suggestions_manifest"
+        ],
     }
     return result
 

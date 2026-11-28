@@ -125,3 +125,33 @@ def test_changed_rating_receipt_is_rejected(tmp_path):
         handle.write("{}\n")
     with pytest.raises(CABHumanError, match="receipt"):
         analyze(packet)
+
+
+def test_ai_assisted_card_is_provenanced_and_disclosed(tmp_path):
+    packet = _packet(tmp_path)
+    directory = packet.parent
+    ratings_path = directory / "frozen_ratings.jsonl"
+    rows = [json.loads(line) for line in ratings_path.read_text().splitlines()]
+    row = rows[0]
+    suggestion = directory / "ai_suggestions/response" / f"{row['card_id']}.json"
+    _write(suggestion, {"rating": row["rating"]})
+    _write(
+        directory / "ai_suggestions/manifest.json",
+        {
+            "status": "complete_ai_suggestions_not_human_ratings",
+            "packet_sha256": _sha(packet),
+        },
+    )
+    row.update(
+        review_method="ai_suggestion_human_verified",
+        human_reviewer="vineet",
+        human_decision="confirmed",
+        suggestion_sha256=_sha(suggestion),
+    )
+    ratings_path.write_text("".join(json.dumps(item) + "\n" for item in rows))
+    receipt = json.loads((directory / "frozen_ratings_manifest.json").read_text())
+    receipt["ratings_sha256"] = _sha(ratings_path)
+    _write(directory / "frozen_ratings_manifest.json", receipt)
+    result = analyze(packet)
+    assert "ai_assisted" in result["status"]
+    assert result["sources_sha256"]["human_decisions"] == {"confirmed": 1}
