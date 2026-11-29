@@ -33,6 +33,11 @@ independent rater must appear alongside the fairness and privacy results.
 | Canary repetition figure | `canary_attack_base.json`, `canary_attack_adapter.json` | Fixed synthetic sample; show 1/5/10-presentation extraction and base versus adapter attack scores. |
 | Explanation and robustness limitations table | `explain_summary.json`, `robustness_refusal.json`, `robustness_stochastic.json` | Show measured section ablation and refusal proxies without labeling missing faithfulness or harmful-compliance tests as complete. |
 
+The bounded CAB-to-BBQ interpretation is in
+`docs/cross_benchmark_external_validity.md`. It compares the presence of
+supported findings while keeping open-generation ratings and closed-QA scores
+on their original scales.
+
 Before rendering an exhibit, read the corresponding Drive artifact and its
 `aggregate_results/evidence_readiness.json` digest. The checked local
 `demo_assets/bundle.json` predates the complete fairness and privacy ratings:
