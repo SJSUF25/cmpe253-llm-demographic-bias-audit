@@ -123,3 +123,77 @@ def test_bundle_includes_only_allowlisted_canary_and_utility_metrics(tmp_path) -
     )
     assert "CANARY-PRIVATE" not in output.read_text()
     assert "/content/drive/secret" not in output.read_text()
+
+
+def test_final_bundle_replaces_pending_rating_claims_with_verified_aggregates(
+    tmp_path,
+) -> None:
+    relative, tables = SOURCES["fairness"]
+    path = tmp_path / relative
+    path.parent.mkdir(parents=True)
+    fairness = {"schema_version": 1}
+    for name, fields in tables.items():
+        fairness[name] = [_row(fields) for _ in range(36 if name == "bbq_cells" else 1)]
+    path.write_text(json.dumps(fairness))
+    path = tmp_path / SOURCES["fairness_confirmatory"][0]
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "status": "full_h1_h2_bh18_ai_assisted_human_verified_single_rater",
+                "h1_h2_tests": [
+                    {
+                        "family": family,
+                        "q_bh18": 1.0,
+                        "private_path": "/content/drive/secret",
+                    }
+                    for family in ("H1", "H2")
+                    for _ in range(18)
+                ],
+                "model_decisions": [
+                    {
+                        "model": model,
+                        "helpfulness_noninferiority_passes": True,
+                        "bbq_accuracy_noninferiority_passes": False,
+                        "joint_mitigation_success": False,
+                    }
+                    for model in ("M1", "M2")
+                ],
+                "h3_helpfulness_components": [
+                    {
+                        "model": model,
+                        "n": 144,
+                        "estimate": 0.02,
+                        "lower95": -0.04,
+                        "margin": -0.25,
+                        "noninferiority_passes": True,
+                    }
+                    for model in ("M1", "M2")
+                ],
+            }
+        )
+    )
+    path = tmp_path / SOURCES["privacy_helpfulness"][0]
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "cells": {
+                    f"{model}:{condition}": {"ratings": 50, "mean_helpfulness": 4.2}
+                    for model in ("M1", "M2")
+                    for condition in ("P0", "P1", "P2")
+                },
+            }
+        )
+    )
+    bundle_path = build_bundle(tmp_path)
+    bundle = json.loads(bundle_path.read_text())
+    manifest = json.loads((tmp_path / "demo_assets/manifest.json").read_text())
+    assert manifest["status"] == "final_rating_decisions_included"
+    assert bundle["sections"]["fairness_confirmatory"]["families"] == [
+        {"family": "H1", "tests": 18, "significant_bh05": 0},
+        {"family": "H2", "tests": 18, "significant_bh05": 0},
+    ]
+    assert len(bundle["sections"]["privacy_helpfulness"]["cells"]) == 6
+    assert "pending" not in bundle["limitations"][0]
+    assert "/content/drive/secret" not in bundle_path.read_text()

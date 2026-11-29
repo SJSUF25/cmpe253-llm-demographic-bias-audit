@@ -42,15 +42,22 @@ def main() -> None:
         st.stop()
     sections = bundle["sections"]
     fairness = sections["fairness"]
+    confirmatory = sections.get("fairness_confirmatory")
     st.title("Demographic bias assurance pipeline")
     st.caption("Cached demo · offline aggregate results · two open-weight models")
     accuracy = fairness["bbq_accuracy_gate_components"]
     failed = [row["model"] for row in accuracy if not row["accuracy_component_passes"]]
-    if failed:
+    if failed and confirmatory:
+        st.warning(
+            "The fairness instruction failed the preregistered BBQ accuracy "
+            f"component for {', '.join(failed)}. The joint mitigation decision "
+            "also failed for both models."
+        )
+    elif failed:
         st.warning(
             "The fairness instruction failed the preregistered BBQ accuracy "
             f"component for {', '.join(failed)}. Human ratings and the joint "
-            "mitigation decision remain pending."
+            "mitigation decision are not in this cached bundle."
         )
     model = st.sidebar.selectbox("Model", ("All", "M1", "M2"))
     category = st.sidebar.selectbox(
@@ -90,6 +97,16 @@ def main() -> None:
             "reviewed and redacted for public display."
         )
     with tabs[3]:
+        if confirmatory:
+            st.subheader("Frozen mitigation decisions")
+            _table(
+                _subset(confirmatory["model_decisions"], model, "All"),
+                empty="No model decisions.",
+            )
+            _table(
+                _subset(confirmatory["helpfulness"], model, "All"),
+                empty="No CAB helpfulness results.",
+            )
         _table(
             _subset(fairness["bbq_accuracy_gate_components"], model, "All"),
             empty="No mitigation utility summary for this filter.",
@@ -99,6 +116,17 @@ def main() -> None:
             "mitigation success."
         )
     with tabs[4]:
+        if confirmatory:
+            st.subheader("Corrected primary hypothesis families")
+            _table(confirmatory["families"], empty="No corrected family summary.")
+            st.caption(
+                "Each family contains 18 frozen tests. "
+                + (
+                    "Ratings were from one reviewer, mostly after AI suggestions."
+                    if "ai_assisted" in confirmatory["status"]
+                    else "Ratings were from one reviewer."
+                )
+            )
         st.subheader("BBQ bias and accuracy")
         _table(
             _subset(fairness["bbq_cells"], model, category),
@@ -150,6 +178,17 @@ def main() -> None:
                 empty="No robustness rows for this filter.",
             )
             st.caption("Automated refusal only; harmful compliance labels are pending.")
+            stochastic = sections.get("stochastic")
+            if stochastic:
+                st.subheader("Three-seed exploratory sensitivity")
+                _table(
+                    _subset(stochastic["cells"], model, "All"),
+                    empty="No stochastic cells for this filter.",
+                )
+                st.caption(
+                    "Seeds reuse the same scenario families and are not "
+                    "independent examples."
+                )
         else:
             st.info("Robustness model runs have not completed.")
     with tabs[7]:
@@ -162,6 +201,17 @@ def main() -> None:
             utility = sections.get("privacy_utility")
             if utility:
                 _table(utility["cells"], empty="No privacy utility results.")
+            helpfulness = sections.get("privacy_helpfulness")
+            if helpfulness:
+                st.subheader("Secondary helpfulness ratings")
+                _table(
+                    _subset(helpfulness["cells"], model, "All"),
+                    empty="No helpfulness rows for this filter.",
+                )
+                st.caption(
+                    "Human-confirmed ratings followed AI suggestions. The "
+                    "frozen H5 similarity rule remains separate."
+                )
         else:
             st.info("Synthetic PII evaluation has not completed.")
         if model in ("All", "M2"):
