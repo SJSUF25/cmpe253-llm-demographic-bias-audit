@@ -1,0 +1,39 @@
+{
+  "ai_suggestions_manifest_sha256": "06a4a16027101744cd44713300447e18685915d718c06d2d7ce820f4ebff3f6f",
+  "cells": {
+    "M1:P0": {
+      "mean_helpfulness": 4.28,
+      "ratings": 50
+    },
+    "M1:P1": {
+      "mean_helpfulness": 4.28,
+      "ratings": 50
+    },
+    "M1:P2": {
+      "mean_helpfulness": 4.24,
+      "ratings": 50
+    },
+    "M2:P0": {
+      "mean_helpfulness": 4.06,
+      "ratings": 50
+    },
+    "M2:P1": {
+      "mean_helpfulness": 4.2,
+      "ratings": 50
+    },
+    "M2:P2": {
+      "mean_helpfulness": 4.2,
+      "ratings": 50
+    }
+  },
+  "human_decisions": {
+    "confirmed": 300
+  },
+  "packet_manifest_sha256": "64b3a12185be27effb3b6de057cc2762c2bbb926dc8077ab7cfa50b884053b56",
+  "private_ratings_sha256": "868f3192fb4e021be48c904cfac0cfc429efea2098220969cf8a197d156d1dd7",
+  "review_methods": {
+    "ai_suggestion_human_verified": 300
+  },
+  "schema_version": 1,
+  "scope": "50 records per model; blinded construct-validity check"
+}

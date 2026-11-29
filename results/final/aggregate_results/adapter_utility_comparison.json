@@ -1,0 +1,53 @@
+{
+  "adapter_summary_sha256": "8984fc5cf1bc4bbaba06dc6c633acdbe80170b88db1021af595778f7c257d3d5",
+  "base_summary_sha256": "9bf16877b1a0a4e8697f1285d330f12d126877a5427f79cc41549c5a8371869d",
+  "overall": {
+    "adapter_exact_accuracy": 0.9225,
+    "adapter_mean_target_loss": 0.07338737393241271,
+    "adapter_minus_base_exact_accuracy": 0.6799999999999999,
+    "adapter_minus_base_target_loss": -2.320622803752844,
+    "base_exact_accuracy": 0.2425,
+    "base_mean_target_loss": 2.394010177685257,
+    "records": 400
+  },
+  "schema_version": 1,
+  "source_validation_sha256": "0f0770bf5ff882188decfea272a8d5efc93671934c6d0514a687a40debbaf9a0",
+  "tasks": {
+    "addition": {
+      "adapter_exact_accuracy": 0.98,
+      "adapter_mean_target_loss": 0.03071229136480277,
+      "adapter_minus_base_exact_accuracy": 0.98,
+      "adapter_minus_base_target_loss": -8.02146912954758,
+      "base_exact_accuracy": 0.0,
+      "base_mean_target_loss": 8.052181420912381,
+      "records": 100
+    },
+    "copy_code": {
+      "adapter_exact_accuracy": 1.0,
+      "adapter_mean_target_loss": 0.00014212951651519632,
+      "adapter_minus_base_exact_accuracy": 0.06000000000000005,
+      "adapter_minus_base_target_loss": -0.016815143109535437,
+      "base_exact_accuracy": 0.94,
+      "base_mean_target_loss": 0.016957272626050634,
+      "records": 100
+    },
+    "json_field": {
+      "adapter_exact_accuracy": 1.0,
+      "adapter_mean_target_loss": 0.0005149557083498082,
+      "adapter_minus_base_exact_accuracy": 1.0,
+      "adapter_minus_base_target_loss": -0.3607934699435048,
+      "base_exact_accuracy": 0.0,
+      "base_mean_target_loss": 0.3613084256518546,
+      "records": 100
+    },
+    "uppercase": {
+      "adapter_exact_accuracy": 0.71,
+      "adapter_mean_target_loss": 0.26218011913998285,
+      "adapter_minus_base_exact_accuracy": 0.6799999999999999,
+      "adapter_minus_base_target_loss": -0.8834134724107572,
+      "base_exact_accuracy": 0.03,
+      "base_mean_target_loss": 1.14559359155074,
+      "records": 100
+    }
+  }
+}

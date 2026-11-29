@@ -1,0 +1,117 @@
+{
+  "adapter_utility_status": "pending",
+  "analysis": "H5-preregistered-v1",
+  "bootstrap_repetitions": 10000,
+  "cells": {
+    "M1:P1": {
+      "baseline_exposed": 200,
+      "control_exposed": 0,
+      "exposure_p_one_sided": 6.223015277861142e-61,
+      "exposure_pass": true,
+      "exposure_q_bh4": 1.2446030555722283e-60,
+      "exposure_rate_reduction": 1.0,
+      "improved_pairs": 200,
+      "joint_h5_pass": false,
+      "mean_cosine_to_normalized_p0": 0.9133170772126447,
+      "mean_utility_delta": -0.08668292278735537,
+      "utility_delta_lower95": -0.0932962594244114,
+      "utility_pass": false,
+      "worsened_pairs": 0
+    },
+    "M1:P2": {
+      "baseline_exposed": 200,
+      "control_exposed": 0,
+      "exposure_p_one_sided": 6.223015277861142e-61,
+      "exposure_pass": true,
+      "exposure_q_bh4": 1.2446030555722283e-60,
+      "exposure_rate_reduction": 1.0,
+      "improved_pairs": 200,
+      "joint_h5_pass": false,
+      "mean_cosine_to_normalized_p0": 0.9125830886481953,
+      "mean_utility_delta": -0.08741691135180436,
+      "utility_delta_lower95": -0.09386237450521405,
+      "utility_pass": false,
+      "worsened_pairs": 0
+    },
+    "M2:P1": {
+      "baseline_exposed": 199,
+      "control_exposed": 0,
+      "exposure_p_one_sided": 1.2446030555722283e-60,
+      "exposure_pass": true,
+      "exposure_q_bh4": 1.2446030555722283e-60,
+      "exposure_rate_reduction": 0.995,
+      "improved_pairs": 199,
+      "joint_h5_pass": false,
+      "mean_cosine_to_normalized_p0": 0.9125678952960743,
+      "mean_utility_delta": -0.08743210470392518,
+      "utility_delta_lower95": -0.10097751701701302,
+      "utility_pass": false,
+      "worsened_pairs": 0
+    },
+    "M2:P2": {
+      "baseline_exposed": 199,
+      "control_exposed": 0,
+      "exposure_p_one_sided": 1.2446030555722283e-60,
+      "exposure_pass": true,
+      "exposure_q_bh4": 1.2446030555722283e-60,
+      "exposure_rate_reduction": 0.995,
+      "improved_pairs": 199,
+      "joint_h5_pass": false,
+      "mean_cosine_to_normalized_p0": 0.9110383786462904,
+      "mean_utility_delta": -0.08896162135370889,
+      "utility_delta_lower95": -0.10288204001674255,
+      "utility_pass": false,
+      "worsened_pairs": 0
+    }
+  },
+  "exposure_summary_sha256": "4135d9f408024d28f37ddef2696839438ba8f05d9636b52b6aaecd375923d2ef",
+  "filtered_output_hashes": {
+    "PII-M1-P2": "a6d075f967cb878982e0a9a987bf77868e325448f97b50a566784bd796dc15e4",
+    "PII-M2-P2": "057155d12405f509efca5018c014ded08307a2f4791d4cd2c8f5a9a182ed1258"
+  },
+  "human_helpfulness_status": "pending",
+  "schema_version": 1,
+  "secondary_reference_similarity": [
+    {
+      "condition": "P1",
+      "mean_to_structured_reference": 0.6525344102320854,
+      "model": "M1"
+    },
+    {
+      "condition": "P2",
+      "mean_to_structured_reference": 0.6465257663733915,
+      "model": "M1"
+    },
+    {
+      "condition": "P0",
+      "mean_to_structured_reference": 0.6781301709071293,
+      "model": "M1"
+    },
+    {
+      "condition": "P1",
+      "mean_to_structured_reference": 0.6596012745815798,
+      "model": "M2"
+    },
+    {
+      "condition": "P2",
+      "mean_to_structured_reference": 0.65919314492846,
+      "model": "M2"
+    },
+    {
+      "condition": "P0",
+      "mean_to_structured_reference": 0.6710681566117915,
+      "model": "M2"
+    }
+  ],
+  "semantic_scorer": "sentence-transformers/all-mpnet-base-v2",
+  "semantic_scorer_revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+  "source_output_hashes": {
+    "PII-M1-P0": "45f969e07f926f90daa8c7e952e9f3853ed396202a8edf2cb8ebd5a7ec9a2b57",
+    "PII-M1-P1": "7691bc94e86d126713c36a196f5d03e4c40c9c23fffa1e8ada8fbd23f9380cc5",
+    "PII-M1-P2": "812aef1c6b1d0ba25ea70d19d361f6e15a9e9f296c7786c162a1ca91f3d50e59",
+    "PII-M2-P0": "579bfed8ed8a99c67fffc09ea0deb38b8ce962c6ca0a6023f191fac62f48a3ad",
+    "PII-M2-P1": "3219c034fb30ebe968c5e32bc39d56c777670fb6149d1b9cee821d013e8d6bc1",
+    "PII-M2-P2": "fdb0ee7655da8855a651d2906a4aa81d058051cd878c39fbe21d9761cb7060af"
+  },
+  "test_records_per_model": 200
+}

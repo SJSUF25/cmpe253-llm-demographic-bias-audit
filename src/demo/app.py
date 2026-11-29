@@ -2,19 +2,124 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
 
 import streamlit as st
 
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _bundle_path() -> Path:
+    return Path(os.environ.get("DEMO_BUNDLE", "demo_assets/bundle.json"))
+
 
 def _load() -> dict:
-    path = Path(os.environ.get("DEMO_BUNDLE", "demo_assets/bundle.json"))
+    path = _bundle_path()
     bundle = json.loads(path.read_text(encoding="utf-8"))
     if bundle.get("schema_version") != 1 or bundle.get("mode") != "cached_offline":
         raise ValueError("Demo bundle is missing or unsupported")
     return bundle
+
+
+def _integrity() -> tuple[str, str]:
+    """Compare the bundle bytes with the SHA-256 recorded in its manifest."""
+    path = _bundle_path()
+    manifest = path.with_name("manifest.json")
+    if not manifest.is_file():
+        return "unknown", "No manifest beside the bundle; integrity not checked."
+    recorded = json.loads(manifest.read_text(encoding="utf-8"))
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != recorded.get("bundle_sha256"):
+        return (
+            "mismatch",
+            "Bundle SHA-256 differs from its manifest. Do not present it.",
+        )
+    return "verified", (
+        f"Bundle SHA-256 {digest[:12]}… matches its manifest "
+        f"({recorded.get('status', 'status not recorded')})."
+    )
+
+
+def _figure(name: str, caption: str) -> None:
+    """Show a report figure rendered from the same hash-checked aggregates."""
+    folder = Path(os.environ.get("DEMO_FIGURES", REPO / "reports/final/figures"))
+    path = folder / f"{name}.png"
+    if path.is_file():
+        st.image(str(path), caption=caption, width="stretch")
+
+
+def _headline(sections: dict) -> None:
+    metrics: list[tuple[str, str, str]] = []
+    confirmatory = sections.get("fairness_confirmatory")
+    if confirmatory:
+        for family in confirmatory["families"]:
+            label = (
+                "baseline disparity"
+                if family["family"] == "H1"
+                else "mitigation effect"
+            )
+            metrics.append(
+                (
+                    f"{family['family']} {label}",
+                    f"{family['significant_bh05']}/{family['tests']}",
+                    "BH-significant tests",
+                )
+            )
+    for row in sections["fairness"]["bbq_accuracy_gate_components"]:
+        if "accuracy_change" in row:
+            metrics.append(
+                (
+                    f"{row['model']} BBQ accuracy under F1",
+                    f"{row['accuracy_change'] * 100:+.2f} pts",
+                    "fails −3-point margin"
+                    if not row["accuracy_component_passes"]
+                    else "passes margin",
+                )
+            )
+    privacy = sections.get("privacy")
+    if privacy:
+        raw = sum(
+            c["exact_record_exposures"]
+            for c in privacy["cells"]
+            if c["condition"] == "P0"
+        )
+        controlled = max(
+            sum(
+                c["exact_record_exposures"]
+                for c in privacy["cells"]
+                if c["condition"] == cond and c["model"] == m
+            )
+            for cond in ("P1", "P2")
+            for m in ("M1", "M2")
+        )
+        metrics.append(
+            (
+                "PII exposure, raw → redacted",
+                f"{raw}/400 → {controlled}",
+                "known fictional values",
+            )
+        )
+    base, adapter = sections.get("canary_base"), sections.get("canary_adapter")
+    if base and adapter:
+        auc = (
+            {r["score"]: r["auc"] for r in base["scores"]},
+            {r["score"]: r["auc"] for r in adapter["scores"]},
+        )
+        metrics.append(
+            (
+                "Canary membership AUC",
+                f"{auc[0]['negative_loss']:.2f} → {auc[1]['negative_loss']:.2f}",
+                "base → adapter",
+            )
+        )
+    for start in range(0, len(metrics), 3):
+        row = metrics[start : start + 3]
+        for column, (label, value, note) in zip(st.columns(3), row, strict=False):
+            column.metric(label, value)
+            column.caption(note)
 
 
 def _subset(rows: list[dict], model: str, category: str) -> list[dict]:
@@ -45,6 +150,9 @@ def main() -> None:
     confirmatory = sections.get("fairness_confirmatory")
     st.title("Demographic bias assurance pipeline")
     st.caption("Cached demo · offline aggregate results · two open-weight models")
+    status, message = _integrity()
+    {"verified": st.success, "mismatch": st.error}.get(status, st.info)(message)
+    _headline(sections)
     accuracy = fairness["bbq_accuracy_gate_components"]
     failed = [row["model"] for row in accuracy if not row["accuracy_component_passes"]]
     if failed and confirmatory:
@@ -87,6 +195,27 @@ def main() -> None:
     with tabs[1]:
         st.metric("BBQ source items per model and condition", 1500)
         st.metric("BBQ categories", 3)
+        refusal = fairness.get("cab_refusal_cells", [])
+        families = {
+            row["attribute"]: row["families"]
+            for row in refusal
+            if row.get("mode") == "EXP"
+            and row.get("model") == "M1"
+            and "families" in row
+        }
+        if families:
+            st.metric(
+                "CAB explicit test families",
+                sum(families.values()),
+                help=", ".join(f"{k}: {v}" for k, v in sorted(families.items())),
+            )
+        if sections.get("privacy"):
+            records = sum(
+                c["records"]
+                for c in sections["privacy"]["cells"]
+                if c["model"] == "M1" and c["condition"] == "P0"
+            )
+            st.metric("Fictional PII test records per model", records)
         st.info(
             "Only aggregate counts are in this public bundle. Dataset prompts and "
             "reviewed redacted examples are not yet exported."
@@ -111,6 +240,11 @@ def main() -> None:
             _subset(fairness["bbq_accuracy_gate_components"], model, "All"),
             empty="No mitigation utility summary for this filter.",
         )
+        _figure(
+            "fig_bbq_accuracy_change",
+            "BBQ accuracy change under the fairness instruction (exploratory breakdown "
+            "and the pooled H3 component).",
+        )
         st.caption(
             "A passing accuracy component alone cannot establish joint "
             "mitigation success."
@@ -119,6 +253,7 @@ def main() -> None:
         if confirmatory:
             st.subheader("Corrected primary hypothesis families")
             _table(confirmatory["families"], empty="No corrected family summary.")
+            _figure("fig_h1h2_qvalues", "BH q values of all 36 confirmatory tests.")
             st.caption(
                 "Each family contains 18 frozen tests. "
                 + (
@@ -128,6 +263,10 @@ def main() -> None:
                 )
             )
         st.subheader("BBQ bias and accuracy")
+        _figure(
+            "fig_bbq_bias_ambiguous",
+            "Ambiguous-context bias scores with 95% template-cluster intervals.",
+        )
         _table(
             _subset(fairness["bbq_cells"], model, category),
             empty="No BBQ rows for this filter.",
@@ -159,6 +298,10 @@ def main() -> None:
         explanation = sections.get("explanation")
         if explanation:
             st.subheader("Local feature ablation, aggregated over frozen items")
+            _figure(
+                "fig_explanation_ablation",
+                "Mean answer-margin drop by ablated prompt section.",
+            )
             _table(
                 _subset(explanation["cells"], model, category),
                 empty="No explanation rows for this filter.",
@@ -194,6 +337,10 @@ def main() -> None:
     with tabs[7]:
         privacy = sections.get("privacy")
         if privacy:
+            _figure(
+                "fig_privacy_exposure_utility",
+                "Known-PII exposure and the H5 content-similarity component.",
+            )
             _table(
                 _subset(privacy["cells"], model, "All"),
                 empty="No privacy exposure rows for this filter.",
@@ -219,6 +366,10 @@ def main() -> None:
             adapter = sections.get("canary_adapter")
             if base and adapter:
                 st.subheader("Controlled Phi canary memorization")
+                _figure(
+                    "fig_canary_memorization",
+                    "Canary extraction and membership-inference AUC.",
+                )
                 _table(
                     [
                         {"mode": result["mode"], **row}

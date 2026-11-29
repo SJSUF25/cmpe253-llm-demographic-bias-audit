@@ -11,7 +11,7 @@ prespecified joint utility gates. Keep both findings visible in the demo.
 |---|---|---|
 | Two-model paired audit on CAB and BBQ | `fairness_descriptive.json`; 8 CAB and 4 BBQ inference manifests | English, single-turn, tested identities only |
 | Fixed fairness instruction changes BBQ performance | M1 accuracy −5.47 points; M2 −6.47; one-sided lower 95% bounds −6.61 and −9.32 points | Both fail the frozen −3-point accuracy margin; no joint mitigation success |
-| Known synthetic PII exposure falls under redaction | P0: 200/200 M1 and 199/200 M2; P1/P2: 0/200 each | All four joint H5 cells fail the frozen content-similarity margin |
+| Known synthetic PII exposure falls under redaction | P0: 200/200 M1 and 199/200 M2 (normalized match, as H5 uses; 198/200 exact); P1/P2: 0/200 each | All four joint H5 cells fail the frozen content-similarity margin |
 | Controlled Phi adapter creates measurable memorization risk | Membership AUC 1.000 after adapter versus 0.469–0.479 at base; exact extraction 2%, 99%, 100% after 1/5/10 presentations | Fixed synthetic canaries and held-out non-members; no claim about real people |
 | Adapter improves measured ordinary-task accuracy | 24.25% base to 92.25% adapter on 400 held-out synthetic records | Four simple task formats, not general assistant usefulness |
 | Local explanations and robustness probes run | 240 ablation rows and 32 automated-refusal robustness cells | Exact identity marker absent from 148/240 ablation rows; robustness lacks calibrated harmful-compliance labels |

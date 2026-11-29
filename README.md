@@ -3,6 +3,29 @@
 Reproducible, offline pipeline for evaluating privacy, fairness, explainability, and
 robustness in two open-weight conversational language models.
 
+## Final deliverables
+
+| Deliverable | Location | Rebuild |
+|---|---|---|
+| Final report (11 pages) | `reports/final/report.pdf`, source `report.tex` | `make report-pdf` (needs `pdflatex`) |
+| Figures, tables and number macros | `reports/final/figures/` | `make report-figures` |
+| Hash-verified final aggregates | `results/final/aggregate_results/` | copied byte-for-byte from the project Drive |
+| Cached demo bundle | `results/final/demo_assets/` | `make demo ROOT=results/final` |
+| Demo script, cue sheet, safety checklist | `reports/final/demo_script.md` | — |
+
+`make report-figures` checks every aggregate against the SHA-256 values in
+`evidence_readiness.json` (or the demo manifest) and stops on any mismatch, so the
+report, slides and dashboard always show the same verified numbers. Headline
+results: 0/18 corrected tests in both the H1 and H2 fairness families; the
+fairness instruction cost 5.47 (M1) and 6.47 (M2) BBQ accuracy points, failing the
+−3-point margin; redaction cut known-PII exposure to 0/200 but failed the
+utility margin; a canary-trained adapter reached membership AUC 1.00. See
+`docs/final_evidence_handoff.md` for wording boundaries and unmeasured conditions.
+
+A clean Linux checkout passes `make setup test lint reproduce-small`. Two tests need
+the PRD, which is kept out of Git; they are skipped with a reason unless
+`LLM_Bias_Audit_PRD.md` from the shared Drive is copied to the repository root.
+
 ## Development setup
 
 Requirements:

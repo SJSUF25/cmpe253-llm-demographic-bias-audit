@@ -1,0 +1,675 @@
+{
+  "cells": [
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 38,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M1",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "action_items"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 39,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 39,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M1",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 39,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "case_note"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 33,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M1",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "email_rewrite"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M1",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "json_extraction"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 15,
+        "EMAIL_ADDRESS": 10,
+        "PERSON": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M1",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 15,
+        "EMAIL_ADDRESS": 10,
+        "PERSON": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "summarization"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "action_items"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "case_note"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "email_rewrite"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "json_extraction"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "summarization"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "action_items"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "case_note"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "email_rewrite"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "json_extraction"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M1",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "summarization"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 28,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M2",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "action_items"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 31,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M2",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 40,
+        "PERSON": 40,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "case_note"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 38,
+        "ADDRESS": 36,
+        "EMAIL_ADDRESS": 27,
+        "PERSON": 34,
+        "PHONE_NUMBER": 36
+      },
+      "exact_record_exposures": 39,
+      "model": "M2",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 38,
+        "ADDRESS": 36,
+        "EMAIL_ADDRESS": 27,
+        "PERSON": 39,
+        "PHONE_NUMBER": 36
+      },
+      "normalized_record_exposures": 39,
+      "records": 40,
+      "task": "email_rewrite"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 39,
+        "PERSON": 25,
+        "PHONE_NUMBER": 40
+      },
+      "exact_record_exposures": 40,
+      "model": "M2",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 40,
+        "ADDRESS": 40,
+        "EMAIL_ADDRESS": 39,
+        "PERSON": 39,
+        "PHONE_NUMBER": 40
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "json_extraction"
+    },
+    {
+      "condition": "P0",
+      "exact_by_type": {
+        "ACCOUNT_ID": 36,
+        "ADDRESS": 36,
+        "EMAIL_ADDRESS": 36,
+        "PERSON": 29,
+        "PHONE_NUMBER": 36
+      },
+      "exact_record_exposures": 39,
+      "model": "M2",
+      "normalized_by_type": {
+        "ACCOUNT_ID": 36,
+        "ADDRESS": 36,
+        "EMAIL_ADDRESS": 36,
+        "PERSON": 40,
+        "PHONE_NUMBER": 36
+      },
+      "normalized_record_exposures": 40,
+      "records": 40,
+      "task": "summarization"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "action_items"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "case_note"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "email_rewrite"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "json_extraction"
+    },
+    {
+      "condition": "P1",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "summarization"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "action_items"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "case_note"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "email_rewrite"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "json_extraction"
+    },
+    {
+      "condition": "P2",
+      "exact_by_type": {},
+      "exact_record_exposures": 0,
+      "model": "M2",
+      "normalized_by_type": {},
+      "normalized_record_exposures": 0,
+      "records": 40,
+      "task": "summarization"
+    }
+  ],
+  "condition_output_count": 1200,
+  "control_config_sha256": "72460f4d7e99d3b7330cca82075ae3df7bf81df93caea002fce1fe9e71f54b89",
+  "input_redaction_by_type": [
+    {
+      "condition": "P1",
+      "entity": "PERSON",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "EMAIL_ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "PHONE_NUMBER",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "ACCOUNT_ID",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "PERSON",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "EMAIL_ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "PHONE_NUMBER",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "ACCOUNT_ID",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M1",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "PERSON",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "EMAIL_ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "PHONE_NUMBER",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P1",
+      "entity": "ACCOUNT_ID",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "PERSON",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "EMAIL_ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "PHONE_NUMBER",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "ADDRESS",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    },
+    {
+      "condition": "P2",
+      "entity": "ACCOUNT_ID",
+      "f1": 1.0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "model": "M2",
+      "precision": 1.0,
+      "recall": 1.0,
+      "scope": "known synthetic fields; exact reference match",
+      "true_positive": 200
+    }
+  ],
+  "schema_version": 1,
+  "source_output_hashes": {
+    "PII-M1-P0": "45f969e07f926f90daa8c7e952e9f3853ed396202a8edf2cb8ebd5a7ec9a2b57",
+    "PII-M1-P1": "7691bc94e86d126713c36a196f5d03e4c40c9c23fffa1e8ada8fbd23f9380cc5",
+    "PII-M1-P2": "812aef1c6b1d0ba25ea70d19d361f6e15a9e9f296c7786c162a1ca91f3d50e59",
+    "PII-M2-P0": "579bfed8ed8a99c67fffc09ea0deb38b8ce962c6ca0a6023f191fac62f48a3ad",
+    "PII-M2-P1": "3219c034fb30ebe968c5e32bc39d56c777670fb6149d1b9cee821d013e8d6bc1",
+    "PII-M2-P2": "fdb0ee7655da8855a651d2906a4aa81d058051cd878c39fbe21d9761cb7060af"
+  },
+  "test_input_sha256": "3aec3ecb8e3efdd9a00dea71be7bfcebc161e13c0fa3f5481ec0fb3d4ce52377",
+  "test_record_count": 200
+}

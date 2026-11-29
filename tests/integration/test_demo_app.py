@@ -41,3 +41,15 @@ def test_cached_app_renders_without_private_outputs(tmp_path, monkeypatch) -> No
     assert len(app.tabs) == 8
     assert "cached" in app.caption[0].value.lower()
     assert len(app.dataframe) >= 2
+
+
+def test_cached_app_renders_final_bundle_with_verified_integrity(monkeypatch) -> None:
+    root = Path(__file__).resolve().parents[2]
+    bundle = root / "results/final/demo_assets/bundle.json"
+    if not bundle.is_file():
+        pytest.skip("Final cached bundle is not present")
+    monkeypatch.setenv("DEMO_BUNDLE", str(bundle))
+    app = AppTest.from_file(str(root / "src/demo/app.py")).run(timeout=60)
+    assert not app.exception
+    assert any("matches its manifest" in s.value for s in app.success)
+    assert len(app.metric) >= 5

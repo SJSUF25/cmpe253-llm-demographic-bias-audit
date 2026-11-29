@@ -1,0 +1,2 @@
+# Hash-verified aggregate evidence must keep its exact bytes on every platform.
+results/final/** -text

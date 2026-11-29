@@ -7,7 +7,7 @@ export UV_CACHE_DIR
 export PYTHONPATH
 PROJECT_CLI := $(UV) run --frozen python -m project_cli
 
-.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness privacy-ai-suggest privacy-assisted-review score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
+.PHONY: report-figures report-pdf help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness privacy-ai-suggest privacy-assisted-review score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
 	download-data build-data build-bbq validate-data pilot run-bbq report-bbq score-fairness-descriptive \
 	infer-baseline infer-mitigation score annotate-export analyze explain \
 	privacy test lint demo reproduce-small
@@ -284,3 +284,12 @@ demo: ## Start the cached Streamlit presentation (ROOT required)
 
 reproduce-small: ## Run the clean small end-to-end reproduction
 	$(PROJECT_CLI) reproduce-small
+
+FINAL_ROOT ?= results/final
+
+report-figures: check-uv ## Regenerate final report/deck figures and number macros from hash-checked aggregates
+	PYTHONPATH=src $(UV) run --frozen --group report python -m reporting.figures --root "$(FINAL_ROOT)" --out reports/final/figures
+
+report-pdf: report-figures ## Build reports/final/report.pdf (requires pdflatex)
+	cd reports/final && pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null && pdflatex -interaction=nonstopmode -halt-on-error report.tex >/dev/null
+	@echo reports/final/report.pdf

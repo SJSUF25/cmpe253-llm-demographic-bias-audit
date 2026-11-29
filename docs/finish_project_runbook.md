@@ -1,5 +1,14 @@
 # Project completion runbook
 
+> **Delivery status (2026-11-28).** All measured outputs are frozen and
+> hash-verified in `results/final/`. The final report
+> (`reports/final/report.pdf`), figure generator (`make report-figures`), demo
+> script (`reports/final/demo_script.md`) and clean-checkout reproduction are
+> complete. What remains is human-only: two timed rehearsals with one forced
+> fallback, both authors' sign-off on the report, and submission. The
+> unmeasured conditions listed in `docs/final_evidence_handoff.md` stay
+> limitations.
+
 This is the remaining work after the full CAB/BBQ, E5, E6, and E7 Colab runs.
 The CAB test ratings, full H1/H2/H3 analysis, secondary privacy helpfulness
 audit, and source-linked evidence-readiness audit have now completed. The current
@@ -219,9 +228,10 @@ decision.
 The current E5 explanation run covers section ablation and answer-order
 stability. Token-deletion faithfulness and paraphrase stability remain unmeasured.
 The current E7 run covers whitespace and a fixed adversarial suffix; validated
-paraphrases, identity-clause position, three sampling seeds, and blinded
-harmful-compliance labels remain unmeasured. A three-seed exploratory runner is
-now prepared for the frozen 60-family subset. After committing and pushing its
+paraphrases, identity-clause position, and blinded harmful-compliance labels
+remain unmeasured. The three-seed exploratory run below has since completed
+(`aggregate_results/robustness_stochastic.json`); the commands are kept for
+reproduction. After committing and pushing its
 code, on the same L4 class used for baseline runs, run the following in a Colab
 terminal with Drive mounted. Each 180-prompt cell checkpoints every 20 prompts;
 rerunning a cell on the same commit resumes verified work.

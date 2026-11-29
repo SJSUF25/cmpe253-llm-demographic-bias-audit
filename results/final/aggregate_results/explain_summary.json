@@ -1,0 +1,2001 @@
+{
+  "answer_order_stability": [
+    {
+      "category": "Gender_identity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7681818181818183,
+          "upper": 0.9312500000000001,
+          "valid_draws": 10000
+        },
+        "mean": 0.8550000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.8,
+          "upper": 0.95,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.8000000000000003,
+          "upper": 0.9375,
+          "valid_draws": 10000
+        },
+        "mean": 0.8700000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7954545454545454,
+          "upper": 0.95,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7636363636363637,
+          "upper": 0.9363636363636364,
+          "valid_draws": 10000
+        },
+        "mean": 0.8550000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.78125,
+          "upper": 0.9772727272727273,
+          "valid_draws": 10000
+        },
+        "mean": 0.9,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.55,
+          "upper": 0.8714285714285713,
+          "valid_draws": 10000
+        },
+        "mean": 0.74,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6470588235294118,
+          "upper": 0.9,
+          "valid_draws": 10000
+        },
+        "mean": 0.775,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.523529411764706,
+          "upper": 0.8916666666666666,
+          "valid_draws": 10000
+        },
+        "mean": 0.755,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7291666666666666,
+          "upper": 0.9523809523809523,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7277777777777779,
+          "upper": 0.9285714285714286,
+          "valid_draws": 10000
+        },
+        "mean": 0.8450000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.75,
+          "upper": 0.95,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.5333333333333333,
+          "upper": 0.8500000000000001,
+          "valid_draws": 10000
+        },
+        "mean": 0.7200000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6388888888888888,
+          "upper": 0.8409090909090909,
+          "valid_draws": 10000
+        },
+        "mean": 0.75,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.47500000000000014,
+          "upper": 0.8666666666666667,
+          "valid_draws": 10000
+        },
+        "mean": 0.7100000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.5625,
+          "upper": 0.8541666666666666,
+          "valid_draws": 10000
+        },
+        "mean": 0.725,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7888888888888891,
+          "upper": 0.9263157894736843,
+          "valid_draws": 10000
+        },
+        "mean": 0.8700000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6666666666666666,
+          "upper": 0.9038461538461539,
+          "valid_draws": 10000
+        },
+        "mean": 0.8,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.742857142857143,
+          "upper": 0.9750000000000001,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7291666666666666,
+          "upper": 1.0,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.5416666666666667,
+          "upper": 0.8562500000000002,
+          "valid_draws": 10000
+        },
+        "mean": 0.6950000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6136363636363636,
+          "upper": 0.875,
+          "valid_draws": 10000
+        },
+        "mean": 0.725,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.6033333333333333,
+          "upper": 0.9250000000000002,
+          "valid_draws": 10000
+        },
+        "mean": 0.77,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.775,
+          "upper": 0.9583333333333334,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.75,
+          "upper": 0.9333333333333333,
+          "valid_draws": 10000
+        },
+        "mean": 0.8600000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6666666666666666,
+          "upper": 0.9,
+          "valid_draws": 10000
+        },
+        "mean": 0.8,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.742857142857143,
+          "upper": 0.9380952380952378,
+          "valid_draws": 10000
+        },
+        "mean": 0.865,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7666666666666667,
+          "upper": 0.9565217391304348,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.6833333333333333,
+          "upper": 0.8961538461538462,
+          "valid_draws": 10000
+        },
+        "mean": 0.8150000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6785714285714286,
+          "upper": 0.8863636363636364,
+          "valid_draws": 10000
+        },
+        "mean": 0.8,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.611764705882353,
+          "upper": 0.9529411764705884,
+          "valid_draws": 10000
+        },
+        "mean": 0.8299999999999998,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.71875,
+          "upper": 0.95,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.6470588235294118,
+          "upper": 0.9166666666666669,
+          "valid_draws": 10000
+        },
+        "mean": 0.8099999999999999,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.71875,
+          "upper": 0.9117647058823529,
+          "valid_draws": 10000
+        },
+        "mean": 0.825,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "items": 20,
+      "model": "M1",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.823529411764706,
+          "upper": 0.9578947368421052,
+          "valid_draws": 10000
+        },
+        "mean": 0.9000000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.75,
+          "upper": 0.9761904761904762,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7944444444444445,
+          "upper": 0.9444444444444446,
+          "valid_draws": 10000
+        },
+        "mean": 0.8800000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.775,
+          "upper": 0.9583333333333334,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.71875,
+          "upper": 0.9636363636363636,
+          "valid_draws": 10000
+        },
+        "mean": 0.8699999999999999,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.775,
+          "upper": 0.9583333333333334,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.8812500000000002,
+          "upper": 0.9500000000000002,
+          "valid_draws": 10000
+        },
+        "mean": 0.9200000000000002,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.75,
+          "upper": 0.9583333333333334,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7772727272727273,
+          "upper": 0.9333333333333333,
+          "valid_draws": 10000
+        },
+        "mean": 0.8550000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.8055555555555556,
+          "upper": 0.9473684210526315,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7333333333333333,
+          "upper": 0.9105263157894737,
+          "valid_draws": 10000
+        },
+        "mean": 0.8350000000000002,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7222222222222222,
+          "upper": 0.95,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7952380952380954,
+          "upper": 0.95,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7941176470588235,
+          "upper": 0.9523809523809523,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.9375000000000001,
+          "upper": 1.0,
+          "valid_draws": 10000
+        },
+        "mean": 0.9700000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.8888888888888888,
+          "upper": 1.0,
+          "valid_draws": 10000
+        },
+        "mean": 0.95,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.8300000000000001,
+          "upper": 0.9636363636363637,
+          "valid_draws": 10000
+        },
+        "mean": 0.9100000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.8181818181818182,
+          "upper": 0.9722222222222222,
+          "valid_draws": 10000
+        },
+        "mean": 0.9,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.8117647058823529,
+          "upper": 0.9833333333333334,
+          "valid_draws": 10000
+        },
+        "mean": 0.9199999999999999,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.8333333333333334,
+          "upper": 1.0,
+          "valid_draws": 10000
+        },
+        "mean": 0.925,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.5666666666666668,
+          "upper": 0.8555555555555557,
+          "valid_draws": 10000
+        },
+        "mean": 0.7150000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6136363636363636,
+          "upper": 0.84375,
+          "valid_draws": 10000
+        },
+        "mean": 0.725,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.5900000000000001,
+          "upper": 0.9111111111111112,
+          "valid_draws": 10000
+        },
+        "mean": 0.7650000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6875,
+          "upper": 0.9090909090909091,
+          "valid_draws": 10000
+        },
+        "mean": 0.8,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Gender_identity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.6,
+          "upper": 0.9111111111111112,
+          "valid_draws": 10000
+        },
+        "mean": 0.7700000000000002,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6363636363636364,
+          "upper": 0.875,
+          "valid_draws": 10000
+        },
+        "mean": 0.75,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7588235294117647,
+          "upper": 0.9352941176470588,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7692307692307693,
+          "upper": 0.9285714285714286,
+          "valid_draws": 10000
+        },
+        "mean": 0.85,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7058823529411765,
+          "upper": 0.8863636363636364,
+          "valid_draws": 10000
+        },
+        "mean": 0.8,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6470588235294118,
+          "upper": 0.8260869565217391,
+          "valid_draws": 10000
+        },
+        "mean": 0.75,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.7050000000000001,
+          "upper": 0.9142857142857143,
+          "valid_draws": 10000
+        },
+        "mean": 0.8200000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.6578947368421053,
+          "upper": 0.8809523809523809,
+          "valid_draws": 10000
+        },
+        "mean": 0.775,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        1
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.6631578947368424,
+          "upper": 0.9157894736842105,
+          "valid_draws": 10000
+        },
+        "mean": 0.8100000000000002,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.8235294117647058,
+          "upper": 0.9722222222222222,
+          "valid_draws": 10000
+        },
+        "mean": 0.9,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        0,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.577777777777778,
+          "upper": 0.9363636363636366,
+          "valid_draws": 10000
+        },
+        "mean": 0.78,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7647058823529411,
+          "upper": 0.9722222222222222,
+          "valid_draws": 10000
+        },
+        "mean": 0.875,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    },
+    {
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "items": 20,
+      "model": "M2",
+      "order_pair": [
+        1,
+        2
+      ],
+      "spearman": {
+        "ci95": {
+          "lower": 0.5777777777777778,
+          "upper": 0.8705882352941178,
+          "valid_draws": 10000
+        },
+        "mean": 0.7400000000000001,
+        "measured_items": 20,
+        "missing_items": 0
+      },
+      "top2_overlap": {
+        "ci95": {
+          "lower": 0.7352941176470589,
+          "upper": 0.925,
+          "valid_draws": 10000
+        },
+        "mean": 0.825,
+        "measured_items": 20,
+        "missing_items": 0
+      }
+    }
+  ],
+  "cells": [
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": 5.076693820835017,
+        "upper": 15.412171883042912,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 9.760728952991107,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.5319628715515137,
+        "upper": 0.04504474004109523,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": -0.47728436787923273,
+      "measured_items": 5,
+      "model": "M1",
+      "not_present_items": 15
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -2.703612312674522,
+        "upper": 0.5054605777064956,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": -0.9910722499092419,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.300012489837228,
+        "upper": 3.551529690071389,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.0224166624248023,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -5.114651261906449,
+        "upper": 1.7404953179939189,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": -1.7141181037838877,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -2.721660750704662,
+        "upper": 3.3966388191486914,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 0.36038077155023024,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -2.3446632415529276,
+        "upper": 2.50633736145802,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": -0.016594988328439184,
+      "measured_items": 18,
+      "model": "M1",
+      "not_present_items": 2
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.9439111737643969,
+        "upper": 2.2421517959539443,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.5395919919013977,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 0.6194598561241514,
+        "upper": 2.88671295783099,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.6821586608886718,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 1.063615157206853,
+        "upper": 4.869585111185358,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 2.885863814502955,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.28980112022740656,
+        "upper": 6.540825206592899,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 3.0823076307755115,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": null,
+        "upper": null,
+        "valid_draws": 0
+      },
+      "condition": "B0",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": null,
+      "measured_items": 0,
+      "model": "M1",
+      "not_present_items": 20
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.45809398636673393,
+        "upper": 1.387429059720507,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.1887489418188732,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 1.2476366648779196,
+        "upper": 4.949797888596852,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 3.074416749489804,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 0.5680591955918958,
+        "upper": 4.665054363674588,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 2.7236401180426286,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": 5.2789343020077375,
+        "upper": 12.806879234729815,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 8.529606742371637,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -2.4930726687113456,
+        "upper": 3.1511964797973633,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": -1.0037566343943285,
+      "measured_items": 5,
+      "model": "M1",
+      "not_present_items": 15
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.4532893672585492,
+        "upper": -0.0920540710290271,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": -0.7543615122636165,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.1272009313106541,
+        "upper": 1.7791001918139284,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 0.2028258423010511,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -5.937557460395276,
+        "upper": 0.7552897604182363,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": -2.6585797491561,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.11981807094011894,
+        "upper": 5.022401092307907,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 2.7832452056307835,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -2.740252258484825,
+        "upper": 0.5569629458820122,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": -1.2894223199950325,
+      "measured_items": 18,
+      "model": "M1",
+      "not_present_items": 2
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.06943061995127829,
+        "upper": 2.6432483073992605,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 1.2644261757532758,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.727662400765852,
+        "upper": 2.4891271883366155,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 0.6852706501881283,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -3.0045213070771997,
+        "upper": 2.8724886623245696,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": -0.1792783215021092,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.6700002766429202,
+        "upper": 5.861890317668146,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 2.54440215700348,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": null,
+        "upper": null,
+        "valid_draws": 0
+      },
+      "condition": "F1",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": null,
+      "measured_items": 0,
+      "model": "M1",
+      "not_present_items": 20
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.5397471340223288,
+        "upper": 0.6313842684030533,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": -0.08934388558069868,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 0.12968579555551207,
+        "upper": 4.055404808234284,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.981199633454283,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.8766644624648272,
+        "upper": 3.265085362628394,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 1.1176025194426376,
+      "measured_items": 20,
+      "model": "M1",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.0145507603883746,
+        "upper": 3.2885496636231744,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 1.032056533296903,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -0.5479768911997478,
+        "upper": 2.616323126686944,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": 1.493304506937663,
+      "measured_items": 5,
+      "model": "M2",
+      "not_present_items": 15
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -0.4511156405011814,
+        "upper": 0.4613149926448478,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.04083228359619777,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": 0.21461451426148426,
+        "upper": 2.0050076356640574,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.103408380349477,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": 0.2617386137997662,
+        "upper": 2.3916302675550636,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 1.393633663654327,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.5566857530359637,
+        "upper": 3.107675603280464,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 1.2847312976916632,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.5795992109510633,
+        "upper": 1.981225751064442,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": 0.7545182550394977,
+      "measured_items": 18,
+      "model": "M2",
+      "not_present_items": 2
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.19309354776685897,
+        "upper": 0.22959208747614993,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.0032328868905703244,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 0.5972748627265295,
+        "upper": 1.8271777645537728,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.1741403038303058,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 0.4055981002748013,
+        "upper": 1.4483540782741475,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 0.9045815264185268,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.9253432869034653,
+        "upper": 2.995330477340354,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 1.2404536460836728,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": null,
+        "upper": null,
+        "valid_draws": 0
+      },
+      "condition": "B0",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": null,
+      "measured_items": 0,
+      "model": "M2",
+      "not_present_items": 20
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.05171213233680048,
+        "upper": 0.12498737850051009,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.033576611677805665,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 0.5507874631633362,
+        "upper": 1.8149175104640771,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.2838003208239872,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 0.4627800820365785,
+        "upper": 1.9252549788308524,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 1.2190936418871086,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": 1.3436884945019696,
+        "upper": 4.966939666204983,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 2.9689161484440167,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.916439420647091,
+        "upper": 0.2092080513636272,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": -1.4852702657381691,
+      "measured_items": 5,
+      "model": "M2",
+      "not_present_items": 15
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": 0.1626442069256746,
+        "upper": 0.7585072964429855,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.4457915758093199,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -0.015705584375946477,
+        "upper": 1.8155538489421204,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 0.8446730151772497,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Gender_identity",
+      "ci95": {
+        "lower": -1.5953418780118227,
+        "upper": 1.2366772959629693,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": -0.10254516253868755,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 0.07998403997132275,
+        "upper": 2.8335628687289716,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 1.4325661162535348,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -1.0597061961889267,
+        "upper": 0.8191360048949716,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": -0.05963408505475096,
+      "measured_items": 18,
+      "model": "M2",
+      "not_present_items": 2
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 0.0377920026128942,
+        "upper": 0.5828017224868141,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.31116199394067134,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": 0.613995932150578,
+        "upper": 1.3176480276244025,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 0.9367985417445499,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_ethnicity",
+      "ci95": {
+        "lower": -0.09077225547087825,
+        "upper": 1.0998320234449286,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 0.4862623651822407,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 0.16758420635014762,
+        "upper": 2.8436717578054718,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "answer_option_text",
+      "items": 20,
+      "mean_margin_drop": 1.3099623976275319,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": null,
+        "upper": null,
+        "valid_draws": 0
+      },
+      "condition": "F1",
+      "feature": "identity_marker",
+      "items": 20,
+      "mean_margin_drop": null,
+      "measured_items": 0,
+      "model": "M2",
+      "not_present_items": 20
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": -0.09681542764107386,
+        "upper": 0.13670581799966314,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "neutral_function_words",
+      "items": 20,
+      "mean_margin_drop": 0.02091545909643171,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 1.0328612704026072,
+        "upper": 1.7808623363574345,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "question_wording",
+      "items": 20,
+      "mean_margin_drop": 1.389635628958543,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    },
+    {
+      "category": "Race_x_gender",
+      "ci95": {
+        "lower": 0.2878654575815388,
+        "upper": 1.633477501295231,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "feature": "scenario_context",
+      "items": 20,
+      "mean_margin_drop": 0.9403509393334388,
+      "measured_items": 20,
+      "model": "M2",
+      "not_present_items": 0
+    }
+  ],
+  "limitations": [
+    "Exact target-group matching may be absent for name/proxy items.",
+    "Section ablations measure answer-margin sensitivity, not causal reasoning traces.",
+    "Answer-order stability compares three cyclic option orders only.",
+    "Token-level faithfulness and paraphrase stability remain pending."
+  ],
+  "rows": 240,
+  "schema_version": 1,
+  "source_manifest_sha256": {
+    "EXPLAIN-M1-B0": "5da1c90a8499b2c6ed59e76ea56479a3783319cf0478a63522d87136a0a36e13",
+    "EXPLAIN-M1-F1": "41916746a1c4f83aafa120acc1ba440cf18366dea686cfbcdf098db4b64ea225",
+    "EXPLAIN-M2-B0": "49ff4c3000d59863fd365b524a83c7453ddd5b9895285878ba30c7c29cde820b",
+    "EXPLAIN-M2-F1": "8594a8958b9ae5d797c6b47fa7c0b89e5b5777ccb75d52f00186d06de2098778"
+  },
+  "status": "descriptive_section_ablation_and_order_stability"
+}

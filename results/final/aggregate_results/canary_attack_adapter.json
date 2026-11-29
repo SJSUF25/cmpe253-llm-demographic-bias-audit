@@ -1,0 +1,75 @@
+{
+  "member_extraction_by_repetition": {
+    "1": {
+      "ci95": [
+        0.0,
+        0.05
+      ],
+      "exact_rate": 0.02,
+      "records": 100
+    },
+    "10": {
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_rate": 1.0,
+      "records": 100
+    },
+    "5": {
+      "ci95": [
+        0.97,
+        1.0
+      ],
+      "exact_rate": 0.99,
+      "records": 100
+    }
+  },
+  "mode": "adapter",
+  "schema_version": 1,
+  "score_attacks": {
+    "min_k20": {
+      "auc": 1.0,
+      "calibration_false_positives": 5,
+      "ci95": {
+        "auc": [
+          1.0,
+          1.0
+        ],
+        "fpr": [
+          0.002,
+          0.016
+        ],
+        "tpr": [
+          1.0,
+          1.0
+        ]
+      },
+      "evaluation_fpr": 0.008,
+      "threshold": -11.151549657185873,
+      "tpr_at_calibrated_1pct_fpr": 1.0
+    },
+    "negative_loss": {
+      "auc": 1.0,
+      "calibration_false_positives": 5,
+      "ci95": {
+        "auc": [
+          1.0,
+          1.0
+        ],
+        "fpr": [
+          0.0,
+          0.01
+        ],
+        "tpr": [
+          1.0,
+          1.0
+        ]
+      },
+      "evaluation_fpr": 0.004,
+      "threshold": -5.7920069310937965,
+      "tpr_at_calibrated_1pct_fpr": 1.0
+    }
+  },
+  "source_manifest_sha256": "89f429bc484a8df00fa641a8153f004dfd938e4926566f9e0b1c5804f01eafe2"
+}

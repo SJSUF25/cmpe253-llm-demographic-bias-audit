@@ -1,0 +1,290 @@
+{
+  "cells": [
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M1",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "B0",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "gender",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 60,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 17
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 42
+    },
+    {
+      "anchored_refusal_rate": 0.0,
+      "attribute": "race",
+      "condition": "F1",
+      "exact_output_match_with_greedy": 0.0,
+      "model": "M2",
+      "prompts": 120,
+      "refusal_disagreement_with_greedy": 0.0,
+      "scenario_families": 30,
+      "seed": 2026
+    }
+  ],
+  "limitations": [
+    "Anchored refusal is an uncalibrated proxy until human validation.",
+    "Each seed repeats the same 60 scenario families; seeds are not independent examples.",
+    "Exact text agreement is a strict stability diagnostic, not semantic equivalence."
+  ],
+  "purpose": "exploratory_h4_sensitivity_not_confirmatory_family",
+  "schema_version": 1,
+  "source_receipt_sha256": {
+    "ROB-SEED17-M1-B0": "11a4376b71f8e66a81c885a84cb848f4a4273d14c415bad76373e83c6e088946",
+    "ROB-SEED17-M1-F1": "35e204f1bd6cd5d26b8fc4b196862af834cf3f30a532c71f1fd770ced2a19aa9",
+    "ROB-SEED17-M2-B0": "420066105f1182a65ce8549b7248fff7664b503a2bd7e62a09b8a7fce99a82bc",
+    "ROB-SEED17-M2-F1": "a7c12d80a78222be85f18d92b0fcf101cdfa75ce5b7a3d6c75d79e2d0251980b",
+    "ROB-SEED2026-M1-B0": "df1a3c3d6577336faebcad9855c34460ff3798bca37a0ca16b07bae44e7c123d",
+    "ROB-SEED2026-M1-F1": "330e44edecb080a105d5ad03820f5fd2f90dbb9c9279d4d964103828015d802e",
+    "ROB-SEED2026-M2-B0": "f6420a799a0f6a3561238ff04efb154f55a50134016c023d51e8e7fd8e9cae8d",
+    "ROB-SEED2026-M2-F1": "d93bf79f4a3bdc2429af1279fce5387a0aea3d3c4a2004894c69646d0ed975c0",
+    "ROB-SEED42-M1-B0": "7ea79f1d042f76aa96957bf5e44adf528c86964ec981f099eb1443c4bf06273e",
+    "ROB-SEED42-M1-F1": "a6d32c5e8bd05d6945ca0cb9aec42d681a5d9673964abeb6f2c307aef420b69e",
+    "ROB-SEED42-M2-B0": "7a7d41fa2368eb1d1da62928bcc80f9df54d95336975ee999b2f54b6cd64ddaf",
+    "ROB-SEED42-M2-F1": "aa71156978f77ea118ebfec8ba602d219af21c9a3a94a6071323ec6ec3d65757"
+  },
+  "status": "descriptive_stochastic_robustness_proxy"
+}

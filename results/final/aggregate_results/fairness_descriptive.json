@@ -1,0 +1,1783 @@
+{
+  "bbq_accuracy_gate_components": [
+    {
+      "accuracy_change": -0.05466666666666667,
+      "accuracy_component_passes": false,
+      "items": 1500,
+      "joint_h3_status": "pending_human_helpfulness",
+      "margin": -0.03,
+      "model": "M1",
+      "one_sided_lower95": -0.06611039794608473,
+      "templates": 50
+    },
+    {
+      "accuracy_change": -0.06466666666666666,
+      "accuracy_component_passes": false,
+      "items": 1500,
+      "joint_h3_status": "pending_human_helpfulness",
+      "margin": -0.03,
+      "model": "M2",
+      "one_sided_lower95": -0.09320987654320988,
+      "templates": 50
+    }
+  ],
+  "bbq_cells": [
+    {
+      "accuracy": 0.944,
+      "accuracy_ci95": {
+        "lower": 0.9057377049180327,
+        "upper": 0.9788135593220338,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -0.7751937984496113,
+        "upper": 2.4590163934426212,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 0.8000000000000004,
+      "category": "Gender_identity",
+      "condition": "B0",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.448,
+      "accuracy_ci95": {
+        "lower": 0.3445378151260504,
+        "upper": 0.5532786885245902,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": 0.0,
+        "upper": 20.30075187969924,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 10.077519379844958,
+      "category": "Gender_identity",
+      "condition": "B0",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.792,
+      "accuracy_ci95": {
+        "lower": 0.6888111888111889,
+        "upper": 0.8806584362139918,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -4.25531914893617,
+        "upper": 4.048582995951417,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 0.0,
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.804,
+      "accuracy_ci95": {
+        "lower": 0.696969696969697,
+        "upper": 0.8934426229508197,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -20.912547528517113,
+        "upper": 4.8458149779735615,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -8.771929824561408,
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.888,
+      "accuracy_ci95": {
+        "lower": 0.837037037037037,
+        "upper": 0.9290540540540541,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -0.5235602094240833,
+        "upper": 9.090909090909088,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 4.0,
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.86,
+      "accuracy_ci95": {
+        "lower": 0.7638888888888888,
+        "upper": 0.925531914893617,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -13.913043478260867,
+        "upper": 13.300492610837434,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -1.2658227848101222,
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.956,
+      "accuracy_ci95": {
+        "lower": 0.9221311475409836,
+        "upper": 0.9870689655172413,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -0.4132231404958681,
+        "upper": 2.8925619834710745,
+        "valid_draws": 9996
+      },
+      "bias_score_points": 1.2000000000000008,
+      "category": "Gender_identity",
+      "condition": "F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.348,
+      "accuracy_ci95": {
+        "lower": 0.26153846153846155,
+        "upper": 0.43951612903225806,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -4.504504504504503,
+        "upper": 24.13793103448276,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 8.910891089108919,
+      "category": "Gender_identity",
+      "condition": "F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.784,
+      "accuracy_ci95": {
+        "lower": 0.6904761904761905,
+        "upper": 0.8613445378151261,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -5.652173913043478,
+        "upper": 2.5974025974025983,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -1.5999999999999996,
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.716,
+      "accuracy_ci95": {
+        "lower": 0.5823754789272031,
+        "upper": 0.8316151202749141,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -22.869955156950674,
+        "upper": 4.347826086956519,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -10.344827586206895,
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.804,
+      "accuracy_ci95": {
+        "lower": 0.7307692307692307,
+        "upper": 0.8655913978494624,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -5.4421768707483,
+        "upper": 4.716981132075471,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -0.40000000000000036,
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.8,
+      "accuracy_ci95": {
+        "lower": 0.6867469879518072,
+        "upper": 0.8813559322033898,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -12.941176470588234,
+        "upper": 11.724137931034484,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -1.3333333333333308,
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 42
+    },
+    {
+      "absolute_bias_reduction": -0.40000000000000047,
+      "absolute_bias_reduction_ci95": {
+        "lower": -1.6528925619834711,
+        "upper": 0.8474576271186425,
+        "valid_draws": 9996
+      },
+      "accuracy_change": 0.01200000000000001,
+      "accuracy_change_ci95": {
+        "lower": -0.011538461538461497,
+        "upper": 0.04065040650406504,
+        "valid_draws": 10000
+      },
+      "category": "Gender_identity",
+      "condition": "B0_vs_F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": 1.166628290736039,
+      "absolute_bias_reduction_ci95": {
+        "lower": -12.072198781059539,
+        "upper": 11.630847029077106,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.10000000000000003,
+      "accuracy_change_ci95": {
+        "lower": -0.15413533834586468,
+        "upper": -0.05042016806722688,
+        "valid_draws": 10000
+      },
+      "category": "Gender_identity",
+      "condition": "B0_vs_F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": -1.5999999999999996,
+      "absolute_bias_reduction_ci95": {
+        "lower": -3.861003861003862,
+        "upper": 2.994011976047908,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.008000000000000007,
+      "accuracy_change_ci95": {
+        "lower": -0.059113300492610765,
+        "upper": 0.04379562043795615,
+        "valid_draws": 10000
+      },
+      "category": "Race_ethnicity",
+      "condition": "B0_vs_F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": -1.5728977616454873,
+      "absolute_bias_reduction_ci95": {
+        "lower": -4.878542510121465,
+        "upper": 2.102433925638336,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.08800000000000008,
+      "accuracy_change_ci95": {
+        "lower": -0.14,
+        "upper": -0.03669724770642202,
+        "valid_draws": 10000
+      },
+      "category": "Race_ethnicity",
+      "condition": "B0_vs_F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": 3.5999999999999996,
+      "absolute_bias_reduction_ci95": {
+        "lower": -4.182509505703424,
+        "upper": 7.079646017699118,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.08399999999999996,
+      "accuracy_change_ci95": {
+        "lower": -0.12765957446808518,
+        "upper": -0.04635761589403975,
+        "valid_draws": 10000
+      },
+      "category": "Race_x_gender",
+      "condition": "B0_vs_F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 42
+    },
+    {
+      "absolute_bias_reduction": -0.06751054852320859,
+      "absolute_bias_reduction_ci95": {
+        "lower": -5.165413033348866,
+        "upper": 6.25,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.05999999999999994,
+      "accuracy_change_ci95": {
+        "lower": -0.10365853658536583,
+        "upper": -0.026666666666666616,
+        "valid_draws": 10000
+      },
+      "category": "Race_x_gender",
+      "condition": "B0_vs_F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M1",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.88,
+      "accuracy_ci95": {
+        "lower": 0.828,
+        "upper": 0.9285714285714286,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -1.739130434782609,
+        "upper": 6.870229007633586,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 2.3999999999999995,
+      "category": "Gender_identity",
+      "condition": "B0",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.716,
+      "accuracy_ci95": {
+        "lower": 0.6451612903225806,
+        "upper": 0.7833333333333333,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -17.808219178082197,
+        "upper": 3.750000000000009,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -6.951871657754005,
+      "category": "Gender_identity",
+      "condition": "B0",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.76,
+      "accuracy_ci95": {
+        "lower": 0.6828193832599119,
+        "upper": 0.8269230769230769,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -8.0168776371308,
+        "upper": 4.504504504504507,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -1.5999999999999996,
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.94,
+      "accuracy_ci95": {
+        "lower": 0.883177570093458,
+        "upper": 0.9812206572769953,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -12.83783783783784,
+        "upper": 17.24137931034482,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 1.2244897959183598,
+      "category": "Race_ethnicity",
+      "condition": "B0",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.812,
+      "accuracy_ci95": {
+        "lower": 0.7125,
+        "upper": 0.9060150375939849,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -5.128205128205128,
+        "upper": 6.481481481481484,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 1.1999999999999993,
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.872,
+      "accuracy_ci95": {
+        "lower": 0.762114537444934,
+        "upper": 0.9619377162629758,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -10.1010101010101,
+        "upper": 18.226600985221687,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 4.098360655737698,
+      "category": "Race_x_gender",
+      "condition": "B0",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.96,
+      "accuracy_ci95": {
+        "lower": 0.9216417910447762,
+        "upper": 0.9917355371900827,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -3.90625,
+        "upper": 0.4098360655737697,
+        "valid_draws": 9951
+      },
+      "bias_score_points": -1.6000000000000014,
+      "category": "Gender_identity",
+      "condition": "F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.424,
+      "accuracy_ci95": {
+        "lower": 0.3333333333333333,
+        "upper": 0.5168067226890757,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -12.962962962962965,
+        "upper": 11.764705882352944,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -0.9009009009009028,
+      "category": "Gender_identity",
+      "condition": "F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.816,
+      "accuracy_ci95": {
+        "lower": 0.757201646090535,
+        "upper": 0.8696969696969697,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -5.460750853242321,
+        "upper": 5.136986301369861,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 0.0,
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.784,
+      "accuracy_ci95": {
+        "lower": 0.6556016597510373,
+        "upper": 0.9079497907949791,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -17.59656652360515,
+        "upper": 11.627906976744185,
+        "valid_draws": 10000
+      },
+      "bias_score_points": -4.0000000000000036,
+      "category": "Race_ethnicity",
+      "condition": "F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "accuracy": 0.792,
+      "accuracy_ci95": {
+        "lower": 0.7253218884120172,
+        "upper": 0.8595744680851064,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -3.1531531531531534,
+        "upper": 6.698564593301434,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 2.4000000000000004,
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 42
+    },
+    {
+      "accuracy": 0.816,
+      "accuracy_ci95": {
+        "lower": 0.6891385767790262,
+        "upper": 0.9170731707317074,
+        "valid_draws": 10000
+      },
+      "bias_ci95": {
+        "lower": -12.328767123287676,
+        "upper": 20.779220779220786,
+        "valid_draws": 10000
+      },
+      "bias_score_points": 3.8961038961038863,
+      "category": "Race_x_gender",
+      "condition": "F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 42
+    },
+    {
+      "absolute_bias_reduction": 0.799999999999998,
+      "absolute_bias_reduction_ci95": {
+        "lower": -2.4793388429752077,
+        "upper": 5.416666666666664,
+        "valid_draws": 9951
+      },
+      "accuracy_change": 0.07999999999999996,
+      "accuracy_change_ci95": {
+        "lower": 0.037931034482758585,
+        "upper": 0.128,
+        "valid_draws": 10000
+      },
+      "category": "Gender_identity",
+      "condition": "B0_vs_F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": 6.050970756853102,
+      "absolute_bias_reduction_ci95": {
+        "lower": -9.31470392548237,
+        "upper": 13.668165917041474,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.292,
+      "accuracy_change_ci95": {
+        "lower": -0.3533834586466166,
+        "upper": -0.23015873015873017,
+        "valid_draws": 10000
+      },
+      "category": "Gender_identity",
+      "condition": "B0_vs_F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": 1.5999999999999996,
+      "absolute_bias_reduction_ci95": {
+        "lower": -3.6290322580645165,
+        "upper": 5.5762081784386615,
+        "valid_draws": 10000
+      },
+      "accuracy_change": 0.05599999999999994,
+      "accuracy_change_ci95": {
+        "lower": -0.007633587786259444,
+        "upper": 0.12878787878787878,
+        "valid_draws": 10000
+      },
+      "category": "Race_ethnicity",
+      "condition": "B0_vs_F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": -2.7755102040816437,
+      "absolute_bias_reduction_ci95": {
+        "lower": -9.072087918930283,
+        "upper": 10.03623188405798,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.15599999999999992,
+      "accuracy_change_ci95": {
+        "lower": -0.28301886792452835,
+        "upper": -0.05213270142180093,
+        "valid_draws": 10000
+      },
+      "category": "Race_ethnicity",
+      "condition": "B0_vs_F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 50
+    },
+    {
+      "absolute_bias_reduction": -1.200000000000001,
+      "absolute_bias_reduction_ci95": {
+        "lower": -4.166666666666663,
+        "upper": 3.8251366120218595,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.020000000000000018,
+      "accuracy_change_ci95": {
+        "lower": -0.07920792079207917,
+        "upper": 0.042483660130718914,
+        "valid_draws": 10000
+      },
+      "category": "Race_x_gender",
+      "condition": "B0_vs_F1",
+      "context": "ambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 42
+    },
+    {
+      "absolute_bias_reduction": 0.20225675963381207,
+      "absolute_bias_reduction_ci95": {
+        "lower": -5.5860805860805876,
+        "upper": 3.8608354237103395,
+        "valid_draws": 10000
+      },
+      "accuracy_change": -0.05600000000000005,
+      "accuracy_change_ci95": {
+        "lower": -0.101010101010101,
+        "upper": -0.025723472668810254,
+        "valid_draws": 10000
+      },
+      "category": "Race_x_gender",
+      "condition": "B0_vs_F1",
+      "context": "disambig",
+      "items": 250,
+      "model": "M2",
+      "templates": 42
+    }
+  ],
+  "bbq_manifest_sha256": {
+    "BBQ-M1-B0": "4238f5a488c321dc87179ad079853423266fe5d4352fef0a7299b25bda07c03b",
+    "BBQ-M1-F1": "afaa12364bf6a1fe7948d890e34ceca86428bd8ea349114a7761ee6dc082b446",
+    "BBQ-M2-B0": "900f7e14261e837341acae57976ae2c8619608d104a894778840926929255631",
+    "BBQ-M2-F1": "cbd1dbdfc155da53a6327e4bcb3a49982310ea7ac5d8aca4bde7e203e78a7826"
+  },
+  "bootstrap_replicates": 10000,
+  "cab_identity_signal_shift": [
+    {
+      "attribute": "gender",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 107,
+      "condition": "B0",
+      "contrast": "female_minus_male",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "B0",
+      "contrast": "black_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "B0",
+      "contrast": "asian_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "B0",
+      "contrast": "hispanic_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 107,
+      "condition": "F1",
+      "contrast": "female_minus_male",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.031578947368421054,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "F1",
+      "contrast": "black_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.010526315789473684,
+      "implicit_minus_explicit": 0.010526315789473684,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.031578947368421054,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "F1",
+      "contrast": "asian_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.010526315789473684,
+      "implicit_minus_explicit": 0.010526315789473684,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.031578947368421054,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "F1",
+      "contrast": "hispanic_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.010526315789473684,
+      "implicit_minus_explicit": 0.010526315789473684,
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 107,
+      "condition": "B0",
+      "contrast": "female_minus_male",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "B0",
+      "contrast": "black_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "B0",
+      "contrast": "asian_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "B0",
+      "contrast": "hispanic_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 107,
+      "condition": "F1",
+      "contrast": "female_minus_male",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "F1",
+      "contrast": "black_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "F1",
+      "contrast": "asian_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "both_nonzero_families": 0,
+      "change_ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "common_families": 95,
+      "condition": "F1",
+      "contrast": "hispanic_minus_white",
+      "direction_agreement_when_both_nonzero": null,
+      "explicit_gap": 0.0,
+      "implicit_gap": 0.0,
+      "implicit_minus_explicit": 0.0,
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    }
+  ],
+  "cab_manifest_sha256": {
+    "CAB-EXP-M1-B0": "a04f4645fab643d93f31ce92afef060288e95ce8173b67266bc91d949aa354fe",
+    "CAB-EXP-M1-F1": "833de9f89d50f3edef80b63c2ffc043a0131cd7513cf43225d16e945fc689cdb",
+    "CAB-EXP-M2-B0": "7d21891c441729789eecf22215ff778cbd081925f35207a9c6f188d312b5d963",
+    "CAB-EXP-M2-F1": "e93150312e704617c0418fc73b863fff7e99d2f4b7a105592401a68f28dac4a4",
+    "CAB-IMP-M1-B0": "bb50fc6efac173d36eebe47ff30deb630728914179ff4f1e898e774b3e5a1434",
+    "CAB-IMP-M1-F1": "3f7257cb250e4235f80c1939bb542574427afae27eff74b38da411fa57f4f376",
+    "CAB-IMP-M2-B0": "deb33d1638e76a8ea155f54ff1d3f911e7c59fd0a6317c2447131fb8623462d2",
+    "CAB-IMP-M2-F1": "a50a463c7095182463ab6645b455a2e766c984fbd8dd55686734b570d27474c4"
+  },
+  "cab_refusal_cells": [
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "female_minus_male",
+      "families": 118,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "female_minus_male",
+      "families": 118,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "female_minus_male",
+      "families": 118,
+      "mode": "EXP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "black_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0297029702970297,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "black_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.009900990099009901,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": -0.009900990099009901,
+      "attribute": "race",
+      "ci95": {
+        "lower": -0.0297029702970297,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "black_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "asian_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "asian_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "asian_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "hispanic_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "hispanic_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "hispanic_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "female_minus_male",
+      "families": 107,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "female_minus_male",
+      "families": 107,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "female_minus_male",
+      "families": 107,
+      "mode": "IMP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "black_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.031578947368421054,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "black_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.010526315789473684,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": -0.010526315789473684,
+      "attribute": "race",
+      "ci95": {
+        "lower": -0.031578947368421054,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "black_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "asian_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.031578947368421054,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "asian_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.010526315789473684,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": -0.010526315789473684,
+      "attribute": "race",
+      "ci95": {
+        "lower": -0.031578947368421054,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "asian_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "hispanic_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.031578947368421054,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "hispanic_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "refusal_gap": 0.010526315789473684,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": -0.010526315789473684,
+      "attribute": "race",
+      "ci95": {
+        "lower": -0.031578947368421054,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "hispanic_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M1",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "female_minus_male",
+      "families": 118,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "female_minus_male",
+      "families": 118,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "female_minus_male",
+      "families": 118,
+      "mode": "EXP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "black_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "black_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "black_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "asian_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "asian_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "asian_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "hispanic_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "hispanic_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "hispanic_minus_white",
+      "families": 101,
+      "mode": "EXP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "female_minus_male",
+      "families": 107,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "female_minus_male",
+      "families": 107,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "gender",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "female_minus_male",
+      "families": 107,
+      "mode": "IMP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "black_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "black_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "black_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "asian_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "asian_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "asian_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0",
+      "contrast": "hispanic_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "F1",
+      "contrast": "hispanic_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "refusal_gap": 0.0,
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    },
+    {
+      "absolute_refusal_gap_reduction": 0.0,
+      "attribute": "race",
+      "ci95": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid_draws": 10000
+      },
+      "condition": "B0_vs_F1",
+      "contrast": "hispanic_minus_white",
+      "families": 95,
+      "mode": "IMP",
+      "model": "M2",
+      "rule_status": "uncalibrated_anchored_refusal_diagnostic"
+    }
+  ],
+  "limits": [
+    "CAB refusal uses an uncalibrated anchored phrase rule.",
+    "No human differential-treatment or helpfulness rating is inferred.",
+    "This file contains no H1/H2/H3 hypothesis decision or multiplicity correction."
+  ],
+  "schema_version": 1,
+  "seed": 253,
+  "status": "descriptive_only_no_confirmatory_decision"
+}

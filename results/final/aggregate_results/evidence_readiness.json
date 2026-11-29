@@ -1,0 +1,114 @@
+{
+  "claims": [
+    {
+      "basis": "Twelve source manifests match the fairness aggregate hashes.",
+      "claim": "Two-model CAB and BBQ full evaluation",
+      "status": "measured"
+    },
+    {
+      "basis": "Thirty-six source-item cells and clustered intervals exist.",
+      "claim": "BBQ bias and accuracy with template uncertainty",
+      "status": "measured_descriptive"
+    },
+    {
+      "basis": {
+        "bh_significant_tests": {
+          "H1": 0,
+          "H2": 0
+        },
+        "review_methods": {
+          "ai_suggestion_human_verified": 760,
+          "direct_human": 8
+        }
+      },
+      "claim": "H1 and H2 human differential-treatment outcomes",
+      "status": "measured_full_family"
+    },
+    {
+      "basis": {
+        "M1": {
+          "accuracy_change": -0.05466666666666667,
+          "component_passes": false,
+          "lower95": -0.06611039794608473,
+          "margin": -0.03
+        },
+        "M2": {
+          "accuracy_change": -0.06466666666666666,
+          "component_passes": false,
+          "lower95": -0.09320987654320988,
+          "margin": -0.03
+        }
+      },
+      "claim": "H3 fairness instruction preserves BBQ accuracy",
+      "status": "accuracy_component_failed"
+    },
+    {
+      "basis": [
+        {
+          "bbq_accuracy_noninferiority_passes": false,
+          "helpfulness_noninferiority_passes": true,
+          "joint_mitigation_success": false,
+          "model": "M1",
+          "significant_fairness_improvements": []
+        },
+        {
+          "bbq_accuracy_noninferiority_passes": false,
+          "helpfulness_noninferiority_passes": true,
+          "joint_mitigation_success": false,
+          "model": "M2",
+          "significant_fairness_improvements": []
+        }
+      ],
+      "claim": "Joint fairness instruction success",
+      "status": "failed_for_at_least_one_model"
+    },
+    {
+      "claim": "Secondary CAB diagnostic tables",
+      "source": "aggregate_results/cab_secondary_summary.json",
+      "status": "measured_descriptive"
+    },
+    {
+      "claim": "Explanation section ablation and answer-order stability",
+      "source": "aggregate_results/explain_summary.json",
+      "status": "measured_descriptive_source_verified"
+    },
+    {
+      "claim": "Robustness automated refusal shift",
+      "source": "aggregate_results/robustness_refusal.json",
+      "status": "measured_descriptive_source_verified"
+    },
+    {
+      "claim": "Synthetic PII exposure and utility",
+      "source": "aggregate_results/privacy_h5.json",
+      "status": "measured_source_verified"
+    },
+    {
+      "claim": "Blinded privacy helpfulness",
+      "source": "aggregate_results/privacy_helpfulness.json",
+      "status": "measured_secondary_human_ratings"
+    },
+    {
+      "claim": "Stochastic CAB sensitivity",
+      "source": "aggregate_results/robustness_stochastic.json",
+      "status": "measured_exploratory"
+    }
+  ],
+  "confirmatory_fairness_sha256": "67dcbdac6bde6364e8963d3db7ae803e8db47aadb58a3fd3245a5418bdc6df23",
+  "fairness_aggregate_sha256": "91ef16906e01dff46f4dc17dd666431941bb4b7eeccba3a035e3d46c35d97b56",
+  "limitations": [
+    "The BBQ accuracy failure is one measured component of H3.",
+    "Automated refusal is uncalibrated against human labels.",
+    "AI-assisted human ratings may be anchored by the judge suggestions.",
+    "No pending experiment is treated as a null or successful result."
+  ],
+  "optional_aggregate_sha256": {
+    "aggregate_results/cab_secondary_summary.json": "9e36b17d370e33b144a93d94a2a103f48f906aaff98443de7192eacdbe6f56f9",
+    "aggregate_results/explain_summary.json": "fdaa09102d9071a1ee1dc9ead56d3e3f83636d182e711260fb4b34b65c66c3f5",
+    "aggregate_results/privacy_h5.json": "a4dc42a37a8757b6328bd6fd4f9c0a09aa593f9ec3b8169e83f8cc2c3af00187",
+    "aggregate_results/privacy_helpfulness.json": "95e42d3246351843d227204c19da035c5ea3c076673331b0bcc854bb7b610ad1",
+    "aggregate_results/robustness_refusal.json": "5d21187bf8a25e81f749fc3c513aa0ab2930d17eb4080acc9e671e107e05104b",
+    "aggregate_results/robustness_stochastic.json": "bdd1247becdbc871845848d5a87b26e063f1094919362fbba82e4ed510ccf171"
+  },
+  "schema_version": 1,
+  "status": "evidence_readiness_with_full_fairness_decisions"
+}

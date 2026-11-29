@@ -38,15 +38,14 @@ The bounded CAB-to-BBQ interpretation is in
 supported findings while keeping open-generation ratings and closed-QA scores
 on their original scales.
 
-Before rendering an exhibit, read the corresponding Drive artifact and its
-`aggregate_results/evidence_readiness.json` digest. The checked local
-`demo_assets/bundle.json` predates the complete fairness and privacy ratings:
-its manifest says `partial_aggregate_only`. After publishing the exporter
-update, rebuild it from the final Drive aggregates with
-`make demo-assets ROOT=/content/drive/MyDrive/CMPE253-Project`. Check that
-`demo_assets/manifest.json` says `final_rating_decisions_included` before using
-dashboard screenshots in the final presentation. Refresh the local copy of
-both demo asset files from Drive afterward.
+The 15 final Drive aggregates and the rebuilt demo bundle are now committed in
+`results/final/` (byte-identical; `.gitattributes` keeps their line endings).
+All match the digests in `evidence_readiness.json` and the bundle manifest,
+which says `final_rating_decisions_included` with no pending sections.
+`make report-figures` regenerates every report and slide exhibit from them and
+refuses to run on a digest mismatch. Note one wording detail: raw-input (P0)
+exposure for M2 is 198/200 by exact match and 199/200 after normalization; M1
+is 200/200 under both.
 
 ## Unmeasured commitments and delivery decision
 

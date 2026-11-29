@@ -1,9 +1,18 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from governance_tools import LOCKED_FILES, create_lock, sha256_file
 
+PRD = Path(__file__).resolve().parents[2] / "LLM_Bias_Audit_PRD.md"
+needs_prd = pytest.mark.skipif(
+    not PRD.is_file(),
+    reason="The PRD is kept out of Git; copy it from the shared Drive to run this test",
+)
 
+
+@needs_prd
 def test_governance_lock_contains_every_frozen_input(tmp_path: Path) -> None:
     output = create_lock(tmp_path / "governance.json")
     manifest = json.loads(output.read_text(encoding="utf-8"))

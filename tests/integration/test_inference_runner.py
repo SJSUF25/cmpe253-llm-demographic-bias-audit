@@ -295,6 +295,10 @@ def test_registered_cab_test_requires_gate_before_loading_model(monkeypatch, tmp
         runner.run_registered_cab(tmp_path, "CAB-EXP-M1-B0", "test")
 
 
+@pytest.mark.skipif(
+    not (runner.ROOT / "LLM_Bias_Audit_PRD.md").is_file(),
+    reason="The PRD is kept out of Git; copy it from the shared Drive to run this test",
+)
 def test_registered_cab_test_accepts_matching_review_receipt(monkeypatch, tmp_path):
     manifest_dir = tmp_path / "manifests"
     manifest_dir.mkdir()

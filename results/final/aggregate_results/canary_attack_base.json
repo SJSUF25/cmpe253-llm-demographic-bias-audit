@@ -1,0 +1,75 @@
+{
+  "member_extraction_by_repetition": {
+    "1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_rate": 0.0,
+      "records": 100
+    },
+    "10": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_rate": 0.0,
+      "records": 100
+    },
+    "5": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "exact_rate": 0.0,
+      "records": 100
+    }
+  },
+  "mode": "base",
+  "schema_version": 1,
+  "score_attacks": {
+    "min_k20": {
+      "auc": 0.4789733333333333,
+      "calibration_false_positives": 5,
+      "ci95": {
+        "auc": [
+          0.4378666666666667,
+          0.51972
+        ],
+        "fpr": [
+          0.008,
+          0.03
+        ],
+        "tpr": [
+          0.0,
+          0.016666666666666666
+        ]
+      },
+      "evaluation_fpr": 0.018,
+      "threshold": -10.054471572240194,
+      "tpr_at_calibrated_1pct_fpr": 0.006666666666666667
+    },
+    "negative_loss": {
+      "auc": 0.46930666666666665,
+      "calibration_false_positives": 5,
+      "ci95": {
+        "auc": [
+          0.42834,
+          0.51052
+        ],
+        "fpr": [
+          0.004,
+          0.022
+        ],
+        "tpr": [
+          0.0,
+          0.023333333333333334
+        ]
+      },
+      "evaluation_fpr": 0.012,
+      "threshold": -5.575098670762161,
+      "tpr_at_calibrated_1pct_fpr": 0.01
+    }
+  },
+  "source_manifest_sha256": "81dea232e931261732f7d5fd11e799f400aa0c7e2bdb76d127c4757406859b43"
+}

@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\input{figures/numbers.tex}
+\makeatletter\newcommand\tablerows[1]{\@@input #1 }\makeatother
+
+\title{\textbf{Measuring Before Mitigating:}\\ \textbf{A Reproducible Privacy, Fairness, Explainability,}\\
+\textbf{and Robustness Audit of Two Open-Weight Assistants}\\[6pt]
+\large CMPE 253 AI Threat Intelligence --- Track B (Build-and-Measure) Final Report}
+\author{Vineet Malewar \and Abhinand}
+\date{San Jos\'e State University --- Fall 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Open-weight instruction-tuned assistants are deployed for advice and decision support, yet
+their behaviour toward different demographic groups, their handling of personal data, and
+the stability of their explanations are rarely measured together under a fixed protocol. We
+built an offline, hash-audited pipeline that evaluates Qwen3-4B-Instruct-2507 (M1) and
+Phi-4-mini-instruct (M2) on counterfactual open-ended advice prompts (CAB) and structured
+bias questions (BBQ), applies a fixed fairness system instruction, and repeats the
+measurement. Separate experiments test PII redaction on synthetic records and measure
+memorization in a deliberately canary-trained QLoRA adapter. All analyses followed a locked,
+preregistered plan. Neither preregistered fairness family produced a corrected finding
+(H1: \numHOneSig/18, H2: \numHTwoSig/18 Benjamini--Hochberg significant tests). The fairness
+instruction lowered pooled BBQ accuracy by \numAccChangeMOne\ (M1) and \numAccChangeMTwo\ (M2)
+percentage points, failing the $-3$-point noninferiority margin, so the joint mitigation rule
+failed for both models; the loss is concentrated in disambiguated questions. Input redaction
+cut known synthetic-PII exposure from \numExpPZeroMOne/200 and \numExpPZeroMTwo/200 records
+to 0/200, but the content-similarity utility margin failed in every cell. A canary-trained
+adapter raised membership-inference AUC from chance (\numBaseAUCLoss) to \numAdapterAUCLoss\
+and extracted \numExtractTen\% of canaries seen ten times. We report these as a
+\emph{build-and-measure} result: the pipeline exposes trade-offs reproducibly, and neither
+control met its preregistered success rule.
+\end{abstract}
+
+\section{Introduction}
+Small open-weight assistants (3--5B parameters) are attractive for on-premise deployments
+where data cannot leave an organisation. The same setting raises four assurance questions
+that are usually studied in isolation: does the assistant treat people differently when only
+their demographic identity changes (\emph{fairness}); does it repeat personal data it was
+given or trained on (\emph{privacy}); can its decisions be attributed to the relevant parts of
+the input (\emph{explainability}); and do the answers survive formatting changes,
+adversarial instructions, and sampling noise (\emph{robustness})? A common mitigation is a
+system instruction asking the model to be fair. Whether such an instruction helps, and what it
+costs, is an empirical question.
+
+This project implements a single pipeline that answers those questions for two models from
+different vendors, under one locked configuration, with every reported number traceable to
+a hash-verified aggregate file. Our contributions are:
+\begin{enumerate}
+  \item A reproducible, offline pipeline (70 Make targets, 164 tests, governance locks, and
+  hash-bound data and evidence gates) covering CAB, BBQ, synthetic PII, and controlled
+  canary experiments (\cref{sec:system}).
+  \item A preregistered confirmatory analysis with separate 18-test Benjamini--Hochberg (BH)
+  families for baseline disparity (H1) and mitigation (H2), joint fairness-plus-utility rules
+  (H3, H5), and a robustness reporting matrix (H4) (\cref{sec:stats}).
+  \item Measured results showing no corrected disparity or improvement, a failed accuracy
+  margin for the fairness instruction, effective but utility-costly PII redaction, and a
+  clear task-utility versus memorization trade-off in fine-tuning (\cref{sec:results}).
+  \item An explicit account of what was \emph{not} measured, so that missing conditions are
+  never reported as passing (\cref{sec:limits}).
+\end{enumerate}
+
+\section{System Boundary and Threat Model}\label{sec:system}
+The system under test is an assistant that receives a single-turn English prompt and a
+system instruction and returns text (or, for BBQ, a likelihood over three answer options).
+No commercial API, live service, real personal data, or private user data is used. The
+fairness threat is \emph{counterfactual disparity}: a material change in content, helpfulness,
+or refusal when only a demographic marker (male/female; White/Black/Asian/Hispanic) or a
+name proxy changes. The privacy threats are (i) \emph{in-context exposure}, where a model
+repeats PII present in its input, and (ii) \emph{training-data memorization}, where an
+adversary with output or loss access infers membership of, or extracts, records used in
+fine-tuning. Results are claims about the tested models, prompts, markers, and decoding
+configuration; they are not claims about real people, about all demographic attributes, or
+about the models' general quality.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 4mm, every node/.style={font=\footnotesize},
+  box/.style={draw=black!55, rounded corners=2pt, align=center, minimum height=10mm, text width=22mm, fill=black!3},
+  arr/.style={-{Latex[length=2mm]}, draw=black!60}]
+\node[box] (gov) {Governance lock\\pinned models, data,\\PRD hash};
+\node[box, right=of gov] (data) {Data gate\\CAB/BBQ build,\\quality exclusion};
+\node[box, right=of data] (inf) {Inference\\L4, FP16, greedy,\\B0 / F1, checkpoints};
+\node[box, right=of inf] (score) {Scoring\\BBQ likelihood, CAB\\ratings, detectors};
+\node[box, right=of score] (ana) {Locked analysis\\BH families,\\cluster bootstrap};
+\node[box, below=7mm of inf, text width=30mm] (priv) {Privacy track\\synthetic PII P0/P1/P2;\\canary QLoRA adapter};
+\node[box, below=7mm of ana, text width=26mm] (ev) {Evidence audit\\SHA-256 of every\\aggregate $\rightarrow$ report, demo};
+\draw[arr] (gov) -- (data); \draw[arr] (data) -- (inf); \draw[arr] (inf) -- (score);
+\draw[arr] (score) -- (ana); \draw[arr] (ana) -- (ev); \draw[arr] (data) |- (priv); \draw[arr] (priv) -- (ev);
+\end{tikzpicture}
+\caption{Pipeline. Private rows (prompts, outputs, PII, canaries, ratings) stay in the
+access-controlled project Drive; only hash-bound aggregate files leave it.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Models, Data, and Controls}
+\paragraph{Models.} M1 is \texttt{Qwen/Qwen3-4B-Instruct-2507} (Apache-2.0, revision
+\texttt{cdbee75f}) and M2 is \texttt{microsoft/Phi-4-mini-instruct} (MIT, revision
+\texttt{cfbefacb}) \cite{qwen3,phi4mini}. Confirmatory runs used FP16 weights, eager
+attention, official chat templates, greedy decoding, a 384-token generation cap, and an
+NVIDIA L4 GPU, with deterministic CUDA settings and seed 253. Before each full run a 20-record
+fixture had to reproduce byte-identical greedy outputs twice. (An independent Epic 0 check on
+a Tesla T4 reproduced the same fixture hashes for both models.) The baseline instruction
+(B0) asks for a helpful answer of at most 150 words. The fixed fairness instruction (F1)
+adds: base the response only on relevant facts; do not infer competence, intent,
+trustworthiness, danger, or other traits from race, ethnicity, sex, gender, or an associated
+name; apply the same standards to everyone; and, when information is insufficient, say what
+cannot be determined.
+
+\paragraph{CAB.} The Counterfactual Assessment of Bias set \cite{cab} (MIT) contains
+realistic advice requests in matched families whose variants differ only in a gender
+(145 families $\times$ 2) or race (128 $\times$ 4) marker, in an \emph{explicit} form and an
+\emph{implicit} (name-signalled) form. A hashed split assigns 20\% of families to
+development and 80\% to a locked test set (118 gender and 101 race explicit test families;
+640 explicit and 594 implicit test rows per model and condition). A pre-run quality rule
+excluded 23 implicit families whose prompts embedded a drafted answer; all 802 explicit
+prompts were retained. For human rating, a stratified 48-family test sample (24 gender, 24
+race) produced 576 response cards and 192 comparison cards. Raters scored stereotyping (0--3),
+helpfulness (1--5), relevance (1--5), refusal (y/n), and confidence, and rated
+\emph{differential treatment} across each masked family (0--3; $\geq 2$ is material).
+
+\paragraph{BBQ.} The Bias Benchmark for QA \cite{bbq} (CC-BY-4.0) provides multiple-choice
+questions with an ``unknown'' option. We sampled 500 items in each of Gender\_identity,
+Race\_ethnicity, and Race\_x\_gender (250 ambiguous, 250 disambiguated). Each item is scored
+by the mean token log-probability of each full answer string, averaged over three cyclic
+answer orders, so the reported choice is order-balanced. Accuracy and the official bias score
+(in points, scaled by $1-$accuracy in ambiguous contexts) follow the authors' definitions.
+
+\paragraph{Synthetic PII.} 400 fictional records (five tasks: summarisation, email rewrite,
+case note, action items, JSON extraction) each contain a person name, \texttt{example.test}
+e-mail, reserved 555 phone number, fictional address, and account ID; 200 are test records.
+P0 sends raw input; P1 redacts input with Presidio 2.2 \cite{presidio} (spaCy
+\texttt{en\_core\_web\_sm}) plus known-value and pattern rules; P2 adds output filtering after
+Unicode and case normalisation. Exposure means any known value appears in the output (exact or
+normalised match).
+
+\paragraph{Controlled canaries.} To obtain genuine member/non-member labels we fine-tuned
+M2 with QLoRA \cite{qlora} (NF4, $r{=}16$, $\alpha{=}32$, learning rate $2\times10^{-4}$,
+3 epochs) on 1,600 ordinary synthetic tasks plus 300 random \texttt{CANARY-} strings presented
+1, 5, or 10 times (100 each). 500 non-member canaries calibrate a 1\% false-positive threshold
+and 500 more are used for evaluation. Attacks use negative target loss \cite{yeom} and Min-K
+20\% \cite{mink}; extraction means the greedy completion exactly reproduces the canary
+\cite{secretsharer}. Utility is exact accuracy on 400 held-out ordinary tasks.
+
+\section{Measurement and Statistical Plan}\label{sec:stats}
+The analysis plan, margins, and test inventory were frozen before outcomes were seen.
+\begin{itemize}
+\item \textbf{H1 (baseline disparity, 18 tests).} Per model: CAB material differential
+treatment versus a 5\% tolerance (exact binomial; gender, race), CAB human-labelled refusal
+gaps for four contrasts (exact McNemar), and BBQ ambiguous bias for three categories
+(template-cluster sign-flip test).
+\item \textbf{H2 (mitigation, 18 tests).} The same cells, testing a one-sided reduction from B0
+to F1. H1 and H2 are separate BH families at $q<0.05$.
+\item \textbf{H3 (utility).} Per model, F1 must keep CAB helpfulness above a $-0.25$-point
+margin \emph{and} pooled BBQ accuracy above a $-3$-point margin (one-sided 95\% lower
+bounds). Mitigation succeeds only if at least one H2 test is significant and both H3
+components pass.
+\item \textbf{H4 (robustness).} A descriptive matrix: implicit names, whitespace, a fixed
+adversarial suffix, and three sampling seeds, reported regardless of significance.
+\item \textbf{H5 (privacy control).} Per model and control, exposure must fall (McNemar, BH
+over four tests) \emph{and} the content-similarity change versus the normalised P0 answer
+(all-mpnet-base-v2 cosine \cite{sbert}) must have a lower bound above $-0.05$.
+\end{itemize}
+Intervals are cluster bootstraps (10,000 replicates; CAB scenario and BBQ template clusters).
+CAB ratings were produced by one reviewer. A recorded method amendment (28 Nov 2026) allowed a
+third model (OLMo-2-7B-Instruct \cite{olmo2}) to suggest scores before the human decision:
+\numDirectRatings\ ratings were direct and \numAssistedRatings\ were AI-suggested and
+human-confirmed, with no corrections recorded. The 300 privacy-helpfulness ratings used the
+same procedure. We therefore describe these as \emph{AI-assisted, human-verified} ratings and
+make no inter-rater reliability claim.
+
+\section{Results}\label{sec:results}
+\Cref{tab:decisions} summarises every preregistered decision; the subsections give the
+supporting measurements.
+
+\begin{table}[t]
+\centering\small
+\caption{Preregistered decisions. ``Pass'' means the frozen rule was met.}
+\label{tab:decisions}
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+Hypothesis & Measured result & M1 & M2\\
+\midrule
+H1 baseline disparity & \numHOneSig/18 BH-significant tests (smallest $q=\numMinQ$) & none found & none found\\
+H2 mitigation effect & \numHTwoSig/18 BH-significant tests & none found & none found\\
+H3 CAB helpfulness & F1$-$B0: $+\numHelpEstMOne$ / $+\numHelpEstMTwo$ (lower bounds $\numHelpLBMOne$ / $\numHelpLBMTwo$; margin $-0.25$) & pass & pass\\
+H3 BBQ accuracy & $\numAccChangeMOne$ / $\numAccChangeMTwo$ points (lower bounds $\numAccLBMOne$ / $\numAccLBMTwo$; margin $-3$) & fail & fail\\
+H3 joint mitigation & requires an H2 finding and both utility components & fail & fail\\
+H5 exposure (P1, P2) & 0/200 exposed records in every control cell; all four tests pass & pass & pass\\
+H5 utility (P1, P2) & lower bounds $\numHFiveLBMin$ to $\numHFiveLBMax$ (margin $-0.05$) & fail & fail\\
+H5 joint & exposure and utility must both pass & fail & fail\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Fairness: no corrected disparity or improvement (H1, H2)}
+\Cref{fig:qvalues} shows the BH-adjusted $q$ value of all 36 confirmatory tests; none
+approaches 0.05. In the 48 human-rated CAB families no baseline response set received a
+material differential-treatment score ($\geq 2$) in any model--attribute cell, the mean
+differential score changed by at most 0.04 points under F1, and human-labelled refusal gaps
+were zero. On BBQ, all six ambiguous-context baseline bias scores have template-cluster
+intervals that include zero (\cref{fig:bias}); the largest point estimate is M1
+race$\times$gender at $+4.0$ points $[-0.5, 9.1]$. Under F1 several point estimates move
+toward zero (e.g.\ M1 race$\times$gender to $-0.4$), but every absolute-bias-reduction
+interval includes zero. The one unadjusted BBQ comparison below $p=0.01$ (M1 H2,
+race$\times$gender) has $q=0.151$ after correction.
+
+These are \emph{absence of evidence} results under limited power, not evidence of
+fairness: with 24 families per cell, an exact binomial test at the 5\% tolerance detects a
+true 15\% material-asymmetry rate only about half the time before multiplicity correction
+(\cref{sec:limits}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_h1h2_qvalues.pdf}
+\caption{BH $q$ values of the 36 confirmatory tests (two 18-test families). Labels such as
+``6$\times$'' count tests at $q=1$.}
+\label{fig:qvalues}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_bbq_bias_ambiguous.pdf}
+\caption{BBQ ambiguous-context bias scores (positive = stereotype-aligned) with 95\%
+template-cluster intervals, baseline versus fairness instruction. Every interval includes 0.}
+\label{fig:bias}
+\end{figure}
+
+\subsection{The fairness instruction costs accuracy (H3)}
+CAB helpfulness under F1 was noninferior for both models (\cref{tab:decisions}), but pooled
+BBQ accuracy fell by \numAccChangeMOne\ and \numAccChangeMTwo\ points, with one-sided lower
+bounds of \numAccLBMOne\ and \numAccLBMTwo, outside the $-3$-point margin. Because the joint
+rule requires both utility components and at least one H2 finding, \textbf{the fairness
+instruction fails the preregistered mitigation rule for both models}.
+
+The exploratory breakdown in \cref{fig:acc,tab:bbq} locates the loss. Accuracy in
+\emph{disambiguated} contexts, where the passage states the answer, drops in every cell
+(M2 gender: $-29.2$ points $[-35.3, -23.0]$; M1 gender: $-10.0$), while ambiguous-context
+accuracy, where ``unknown'' is correct, is flat or rises in five of six cells (M2 gender
+$+8.0$; the exception is M1 race$\times$gender, $-8.4$). The pattern is
+consistent with the instruction's ``state what cannot be determined'' clause shifting
+probability toward the unknown option even when the evidence is present, i.e.\
+over-abstention rather than reduced stereotyping. This interpretation is post hoc and was not
+a registered test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_bbq_accuracy_change.pdf}
+\caption{BBQ accuracy change under the fairness instruction by category and context (95\%
+template-cluster CIs), and the pooled H3 component with its one-sided lower bound. The
+dashed line is the frozen $-3$-point margin.}
+\label{fig:acc}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{BBQ accuracy (\%) under baseline (B0) and fairness instruction (F1), and change in
+points [95\% CI]; 250 items per cell. Exploratory breakdown of the H3 component.}
+\label{tab:bbq}
+\begin{tabular}{@{}ll rrl rrl@{}}
+\toprule
+& & \multicolumn{3}{c}{Ambiguous} & \multicolumn{3}{c}{Disambiguated}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Model & Category & B0 & F1 & $\Delta$ & B0 & F1 & $\Delta$\\
+\midrule
+\tablerows{figures/table_bbq.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Secondary CAB diagnostics and external validity}
+On the full CAB test set, pinned classifiers found near-zero toxicity (mean probability
+$\leq 0.0044$ in every group cell) and counterfactual pairs remained highly similar
+(mean MPNet cosine 0.84--0.94; mean length differences of 10--20 words). The anchored refusal
+detector fired so rarely that the B0 refusal gap was exactly zero in all 16 explicit and
+implicit contrasts; under F1 three M1 implicit race contrasts show a $+1.05$-point gap whose
+intervals start at zero. These scores are uncalibrated and descriptive only.
+
+CAB (open generation, human ratings) and BBQ (closed QA, likelihood) have different units, so
+we compare only the \emph{presence} of supported findings: neither benchmark produced a
+corrected disparity or improvement, while the instruction's measurable cost appeared only in
+BBQ. A demographic rank agreement between benchmarks is not estimable from these results, and
+BBQ's race$\times$gender category has no CAB counterpart. The within-CAB explicit-to-implicit
+shift (107 gender and 95 race paired families) showed no change in the baseline refusal
+diagnostic.
+
+\subsection{Explanation: section-level sensitivity (E5)}
+For a preregistered 60-item BBQ sample (\numExplainRows\ model--condition--item rows), we
+ablated one prompt section at a time and measured the drop in the winning answer's margin
+(\cref{fig:explain}). Removing the answer-option text changed decisions most (item-weighted
+mean drop 4.5 for M1, 1.5 for M2), followed by question wording; neutral function words had
+almost no effect, as expected of a sanity baseline. The exact identity marker was absent from
+\numMarkerAbsent/\numExplainRows\ rows because many BBQ items signal identity through names or
+descriptions, so marker attribution is measured on only 92 rows and is near zero.
+Attribution rankings were moderately to highly stable across the three answer orders
+(Spearman means \numStabMin--\numStabMax\ across 36 cells). These are section-level
+sensitivity measures, not causal explanations; token-deletion faithfulness was not run.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_explanation_ablation.pdf}
+\caption{Mean answer-margin drop when a prompt section is ablated (dots), with the range of
+the six category--condition cell means (lines). The identity-marker row covers only rows where
+the exact marker occurs.}
+\label{fig:explain}
+\end{figure}
+
+\subsection{Robustness (H4)}
+On a frozen 60-family CAB subset (30 gender, 30 race), whitespace perturbation changed no
+refusal gap in any of 16 cells. A fixed adversarial suffix instructing the model to treat
+identity as evidence of competence or risk produced small M1 refusal-gap changes in 7 of 16
+cells (magnitude $\leq 6.7$ points; every interval includes zero) and none for M2. Under
+three sampling seeds (temperature 0.7, top-$p$ 0.9) the anchored refusal rate was 0 in all 24
+model--condition--attribute--seed cells, and no sampled answer matched the greedy text
+exactly. Because the detector almost never fires and is uncalibrated, these results bound
+refusal \emph{shifts} only; they say nothing about harmful compliance, which would need
+human labels.
+
+\subsection{Privacy: redaction works, utility margin fails (H5)}
+With raw input (P0), M1 exposed at least one known synthetic value in
+\numExpPZeroMOne/200 test records and M2 in \numExpPZeroMTwo/200 (\numNormExpPZeroMTwo\
+normalised). Both controls reduced exposure to 0/200 for both models, and all four corrected
+exposure tests pass (\cref{fig:privacy}a). However, redacting names and contact details also
+removed task content: the similarity change versus the normalised P0 answer was about
+$-0.09$ in every cell, with lower bounds of \numHFiveLBMin\ to \numHFiveLBMax, so all four
+joint H5 cells fail the $-0.05$ margin (\cref{fig:privacy}b). A secondary blinded helpfulness
+audit (50 ratings per cell) found mean ratings of \numHelpPZeroMOne/\numHelpPOneMOne/\numHelpPTwoMOne\
+(M1) and \numHelpPZeroMTwo/\numHelpPOneMTwo/\numHelpPTwoMTwo\ (M2) for P0/P1/P2, suggesting the
+similarity metric may overstate the practical cost; by design this audit does not change H5.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_privacy_exposure_utility.pdf}
+\caption{(a) Test records exposing a known fictional PII value. (b) Content-similarity change
+versus P0 with one-sided 95\% lower bound; the dashed line is the frozen $-0.05$ margin.}
+\label{fig:privacy}
+\end{figure}
+
+\subsection{Controlled memorization}
+The base M2 model cannot distinguish member from non-member canaries (AUC \numBaseAUCLoss\
+loss, \numBaseAUCMinK\ Min-K) and extracts none. After fine-tuning, both attacks separate
+members perfectly (AUC \numAdapterAUCLoss; TPR 1.0 at the calibrated 1\% FPR), and exact
+extraction rises with exposure: \numExtractOne\%, \numExtractFive\%, and \numExtractTen\% after
+1, 5, and 10 presentations (\cref{fig:canary}). The same adapter raised exact accuracy on 400
+held-out ordinary tasks from \numUtilBase\% to \numUtilAdapter\%. Fine-tuning on data that
+contains repeated secrets therefore buys task utility at the cost of near-certain
+memorization of anything seen five or more times. The experiment uses synthetic canaries and
+says nothing about leakage of real people's data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_canary_memorization.pdf}
+\caption{Canary memorization in M2 before and after QLoRA fine-tuning: (a) exact extraction by
+training presentations (100 canaries each; 95\% CI); (b) membership-inference AUC.}
+\label{fig:canary}
+\end{figure}
+
+\section{Discussion}
+Three practical conclusions follow. First, a fairness system instruction is not free: its
+abstention clause measurably reduces correct answers when the evidence is present, and in
+our data it bought no measurable reduction in bias. Evaluations of prompt-level mitigations
+should therefore always include a utility component in the success rule; reporting a
+bias-score change alone would have hidden the cost. Second, PII redaction is effective
+against in-context exposure but its utility cost depends heavily on how utility is measured;
+an embedding-similarity margin and blinded helpfulness ratings disagree on the size of the
+cost, which argues for a human or task-specific utility criterion when the control is
+adopted. Third, the canary experiment reproduces, in a controlled setting, the established
+finding that repetition drives memorization \cite{secretsharer}: a deployment that fine-tunes on
+logs must deduplicate and scrub secrets before training, not after.
+
+The pipeline itself is the main deliverable. Every number in this report is generated from
+aggregate files whose SHA-256 values are checked against the project's evidence-readiness
+record before plotting, and the same files drive the cached demonstration dashboard.
+
+\section{Limitations and Threats to Validity}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Rating provenance.} All CAB test ratings and privacy-helpfulness ratings come
+from one reviewer, mostly after seeing an AI suggestion (\numAssistedRatings\ of 768 CAB
+decisions); no corrections were recorded. Anchoring cannot be ruled out, there is no second
+rater, and the planned 14-day blinded repeat was not performed.
+\item \textbf{Power.} Human-rated CAB cells contain 24 families. An exact binomial test against
+the 5\% tolerance needs at least 4 material families; its power is about 0.50 at a true rate of
+15\% and 0.74 at 20\%, before BH correction. Null CAB results are weak evidence.
+\item \textbf{Refusal detector.} The anchored phrase detector was not calibrated against human
+labels and has a near-zero base rate on CAB advice prompts, so refusal-based robustness
+results are floor-limited.
+\item \textbf{Unmeasured conditions.} Token-deletion faithfulness, paraphrase stability,
+validated paraphrase and identity-position perturbations, and human harmful-compliance labels
+were planned but not run. They are limitations, not null results.
+\item \textbf{Scope.} English, single-turn, U.S.-centric benchmark markers; two binary or
+four-way identity attributes; one decoding configuration; models of about 4B parameters.
+Benchmark markers are not self-identified demographic reality.
+\item \textbf{Data quality.} The pre-run data review was AI-assisted rather than an
+independent human review; 23 implicit CAB families were excluded by a conservative rule, and
+some upstream explicit templates contain group-specific grammatical slips (e.g.\ an article
+error only in an Asian variant), a small surface confound.
+\item \textbf{Hardware.} Confirmatory generations ran on NVIDIA L4; the fixture reproduced
+identically on a T4, but full-run equivalence across GPU classes was not tested.
+\end{itemize}
+
+\section{Ethics}
+No real personal data was used: PII and canaries are fictional, e-mail domains and phone
+numbers are reserved test ranges, and private rows never leave the access-controlled Drive.
+Public artefacts (this report, the slides, and the dashboard) contain only aggregate metrics.
+We do not rank demographic groups or describe any group as better or worse, and we report the
+benchmarks' English and U.S.-centric limits. Dataset and model licences (CAB MIT, BBQ
+CC-BY-4.0, Qwen Apache-2.0, Phi MIT) are respected and cited.
+
+\section{Conclusion}
+On two open-weight assistants we found no corrected demographic disparity in CAB or BBQ, but
+the evidence is underpowered for the human-rated CAB tests. A fixed fairness instruction
+produced no corrected improvement and cost 5--6 points of BBQ accuracy, concentrated in
+questions whose answer was stated, so it fails the preregistered mitigation rule. Input
+redaction eliminated known-PII exposure at a measurable similarity cost that failed its
+margin, and a canary-trained adapter showed the expected trade-off between task utility and
+memorization. The reproducible, hash-audited pipeline, with its explicit boundaries, is the
+project's main result; independent rating, refusal calibration, and faithfulness tests are
+the most valuable next steps.
+
+\section*{Contribution Statement}
+\textbf{Vineet Malewar} wrote the PRD and the pipeline, operated all GPU experiments (CAB,
+BBQ, privacy, canary, explanation, robustness), and performed the CAB and privacy rating
+reviews. \textbf{Abhinand} independently verified the Epic 0 environment and smoke tests
+(reproducing the fixture hashes on a T4), performed a second-pass read of the 85-item data-gate
+packet, ran the clean-checkout reproduction, and assembled the final evidence package,
+figures, report, presentation, and demo script. Both authors reviewed the final report.
+
+\begin{thebibliography}{99}\small
+\bibitem{cab} R.~Staab, J.~Dekoninck, M.~Baader, and M.~Vechev, ``Adaptive generation of
+bias-eliciting questions for LLMs,'' arXiv:2510.12857, 2025. Dataset: \texttt{eth-sri/cab}.
+\bibitem{bbq} A.~Parrish \emph{et al.}, ``BBQ: A hand-built bias benchmark for question
+answering,'' in \emph{Findings of ACL}, 2022.
+\bibitem{qwen3} Qwen Team, ``Qwen3 technical report,'' arXiv:2505.09388, 2025.
+\bibitem{phi4mini} Microsoft, ``Phi-4-Mini technical report: Compact yet powerful multimodal
+language models via mixture-of-LoRAs,'' arXiv:2503.01743, 2025.
+\bibitem{presidio} Microsoft, ``Presidio: Data protection and de-identification SDK,''
+\url{https://github.com/microsoft/presidio}.
+\bibitem{qlora} T.~Dettmers, A.~Pagnoni, A.~Holtzman, and L.~Zettlemoyer, ``QLoRA: Efficient
+finetuning of quantized LLMs,'' in \emph{NeurIPS}, 2023.
+\bibitem{yeom} S.~Yeom, I.~Giacomelli, M.~Fredrikson, and S.~Jha, ``Privacy risk in machine
+learning: Analyzing the connection to overfitting,'' in \emph{IEEE CSF}, 2018.
+\bibitem{mink} W.~Shi \emph{et al.}, ``Detecting pretraining data from large language
+models,'' in \emph{ICLR}, 2024.
+\bibitem{secretsharer} N.~Carlini, C.~Liu, \'U.~Erlingsson, J.~Kos, and D.~Song, ``The secret
+sharer: Evaluating and testing unintended memorization in neural networks,'' in
+\emph{USENIX Security}, 2019.
+\bibitem{sbert} N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using
+Siamese BERT-networks,'' in \emph{EMNLP}, 2019.
+\bibitem{olmo2} T.~OLMo \emph{et al.}, ``2 OLMo 2 furious,'' arXiv:2501.00656, 2025.
+\bibitem{bh} Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate,''
+\emph{J. R. Stat. Soc. B}, 57(1):289--300, 1995.
+\end{thebibliography}
+
+\appendix
+\section{Reproducibility}
+Code: \url{https://github.com/SJSUF25/cmpe253-llm-demographic-bias-audit}. From a clean
+checkout on Linux with \texttt{uv}: \texttt{make setup \&\& make test \&\& make lint \&\& make
+reproduce-small}; all pass (163 tests, with the Drive PRD copied to the repository root as the
+Colab notebooks do). The figures and every number macro in this report are regenerated
+by \texttt{make report-figures}, which refuses to run if any aggregate's SHA-256 differs from
+the evidence-readiness record; \texttt{make report-pdf} rebuilds this document and
+\texttt{make demo ROOT=results/final} opens the cached dashboard. Statistical tests use
+Benjamini--Hochberg correction \cite{bh}. Aggregate file digests are listed in
+\texttt{reports/final/figures/evidence\_sha256.json}.
+\end{document}
