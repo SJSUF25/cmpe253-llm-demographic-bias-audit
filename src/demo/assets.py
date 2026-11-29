@@ -187,6 +187,24 @@ SOURCES = {
     "canary_base": ("aggregate_results/canary_attack_base.json", {}),
     "canary_adapter": ("aggregate_results/canary_attack_adapter.json", {}),
     "adapter_utility": ("aggregate_results/adapter_utility_comparison.json", {}),
+    "fairness_confirmatory": ("aggregate_results/fairness_confirmatory.json", {}),
+    "privacy_helpfulness": ("aggregate_results/privacy_helpfulness.json", {}),
+    "stochastic": (
+        "aggregate_results/robustness_stochastic.json",
+        {
+            "cells": (
+                "model",
+                "condition",
+                "attribute",
+                "seed",
+                "prompts",
+                "scenario_families",
+                "anchored_refusal_rate",
+                "refusal_disagreement_with_greedy",
+                "exact_output_match_with_greedy",
+            ),
+        },
+    ),
 }
 MIXED_REQUIRED = {
     ("fairness", "bbq_cells"): (
@@ -326,6 +344,82 @@ def _adapter_utility_summary(artifact: dict) -> dict:
     return {"cells": rows}
 
 
+def _confirmatory_summary(artifact: dict) -> dict:
+    if artifact.get("status") not in {
+        "full_h1_h2_bh18_ai_assisted_human_verified_single_rater",
+        "full_h1_h2_bh18_first_pass_single_rater",
+    }:
+        raise DemoAssetError("Confirmatory fairness status differs")
+    tests = artifact.get("h1_h2_tests")
+    decisions = artifact.get("model_decisions")
+    helpfulness = artifact.get("h3_helpfulness_components")
+    if (
+        not isinstance(tests, list)
+        or len(tests) != 36
+        or not isinstance(decisions, list)
+        or {row.get("model") for row in decisions} != {"M1", "M2"}
+        or not isinstance(helpfulness, list)
+        or {row.get("model") for row in helpfulness} != {"M1", "M2"}
+    ):
+        raise DemoAssetError("Confirmatory fairness inventory differs")
+    families = []
+    for family in ("H1", "H2"):
+        rows = [row for row in tests if row.get("family") == family]
+        if len(rows) != 18 or any(
+            not isinstance(row.get("q_bh18"), (int, float))
+            or isinstance(row.get("q_bh18"), bool)
+            or not 0 <= row["q_bh18"] <= 1
+            for row in rows
+        ):
+            raise DemoAssetError("Confirmatory correction family differs")
+        families.append(
+            {
+                "family": family,
+                "tests": 18,
+                "significant_bh05": sum(row["q_bh18"] < 0.05 for row in rows),
+            }
+        )
+    decision_fields = (
+        "model",
+        "helpfulness_noninferiority_passes",
+        "bbq_accuracy_noninferiority_passes",
+        "joint_mitigation_success",
+    )
+    helpfulness_fields = (
+        "model",
+        "n",
+        "estimate",
+        "lower95",
+        "margin",
+        "noninferiority_passes",
+    )
+    return {
+        "status": _safe_label(artifact["status"]),
+        "families": families,
+        "model_decisions": _project_rows(decisions, decision_fields),
+        "helpfulness": _project_rows(helpfulness, helpfulness_fields),
+    }
+
+
+def _privacy_helpfulness_summary(artifact: dict) -> dict:
+    cells = artifact.get("cells")
+    expected = {
+        f"{model}:{condition}"
+        for model in ("M1", "M2")
+        for condition in ("P0", "P1", "P2")
+    }
+    if not isinstance(cells, dict) or set(cells) != expected:
+        raise DemoAssetError("Privacy helpfulness inventory differs")
+    rows = []
+    for key in sorted(cells):
+        row = _project_rows([cells[key]], ("ratings", "mean_helpfulness"))[0]
+        if row["ratings"] != 50 or not 1 <= row["mean_helpfulness"] <= 5:
+            raise DemoAssetError("Privacy helpfulness cell differs")
+        model, condition = key.split(":")
+        rows.append({"model": model, "condition": condition, **row})
+    return {"cells": rows}
+
+
 def build_bundle(root: Path) -> Path:
     """Read only aggregate JSON, copy named metrics, and exclude every raw output."""
     root = root.expanduser().resolve()
@@ -349,6 +443,10 @@ def build_bundle(root: Path) -> Path:
             )
         elif section == "adapter_utility":
             sections[section] = _adapter_utility_summary(artifact)
+        elif section == "fairness_confirmatory":
+            sections[section] = _confirmatory_summary(artifact)
+        elif section == "privacy_helpfulness":
+            sections[section] = _privacy_helpfulness_summary(artifact)
         elif section == "privacy_utility":
             cells = artifact.get("cells")
             expected = {
@@ -376,16 +474,40 @@ def build_bundle(root: Path) -> Path:
         sources[section] = hashlib.sha256(raw).hexdigest()
     if len(sections["fairness"]["bbq_cells"]) != 36:
         raise DemoAssetError("Fairness BBQ cell inventory differs")
+    confirmed = "fairness_confirmatory" in sections
+    limitations = [
+        "The anchored refusal rule has not been calibrated against human labels.",
+        "Missing views indicate experiments that have not completed.",
+    ]
+    if confirmed:
+        assisted = (
+            sections["fairness_confirmatory"]["status"]
+            == "full_h1_h2_bh18_ai_assisted_human_verified_single_rater"
+        )
+        limitations.insert(
+            0,
+            (
+                "CAB test ratings used one reviewer; AI suggestions preceded "
+                "most human decisions. Independent rating stability was not measured."
+                if assisted
+                else "CAB test ratings used one reviewer; independent rating "
+                "stability was not measured."
+            ),
+        )
+    else:
+        limitations.insert(
+            0,
+            "Human differential-treatment ratings and the joint mitigation "
+            "decision are not in this bundle.",
+        )
+    if "privacy_helpfulness" not in sections:
+        limitations.append("Privacy helpfulness ratings are not in this bundle.")
     bundle = {
         "schema_version": 1,
         "mode": "cached_offline",
         "source_sha256": sources,
         "sections": sections,
-        "limitations": [
-            "Human differential-treatment and helpfulness ratings are pending.",
-            "The anchored refusal rule has not been calibrated against human labels.",
-            "Missing views indicate experiments that have not completed.",
-        ],
+        "limitations": limitations,
     }
     output = root / "demo_assets/bundle.json"
     content = (json.dumps(bundle, indent=2, sort_keys=True) + "\n").encode()
@@ -393,7 +515,9 @@ def build_bundle(root: Path) -> Path:
     output.write_bytes(content)
     receipt = {
         "schema_version": 1,
-        "status": "partial_aggregate_only",
+        "status": "final_rating_decisions_included"
+        if confirmed and "privacy_helpfulness" in sections
+        else "partial_aggregate_only",
         "bundle_sha256": hashlib.sha256(content).hexdigest(),
         "source_sha256": sources,
         "included_sections": sorted(sections),

@@ -16,10 +16,9 @@ statuses and is not a reliable percentage source until reconciled.
    `privacy_h5.json`, `privacy_helpfulness.json`, `explain_summary.json`,
    `robustness_refusal.json`, and `robustness_stochastic.json`. Keep the failed
    H3 and H5 joint gates and the 0/18 H1/H2 findings visible.
-2. Perform a bounded, recorded quality check of the AI-assisted CAB and privacy
-   ratings using `docs/rating_quality_spot_check.md`, then select redacted
-   examples. This is a post hoc check, not an independent first pass or the
-   planned 14-day repeat.
+2. Select redacted presentation examples from the measured results. The
+   optional post hoc rating repeat was skipped for the deadline; disclose that
+   rating stability and the planned 14-day repeat were not measured.
 3. If time permits, prioritize one additional explanation faithfulness check
    and one human-labeled adversarial robustness sample. Missing paraphrase,
    position, and calibration conditions must remain explicit limitations.

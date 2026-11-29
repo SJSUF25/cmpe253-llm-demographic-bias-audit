@@ -7,7 +7,7 @@ export UV_CACHE_DIR
 export PYTHONPATH
 PROJECT_CLI := $(UV) run --frozen python -m project_cli
 
-.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness privacy-ai-suggest privacy-assisted-review score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts prepare-rating-quality review-rating-quality report-rating-quality analyze-bbq-partial analyze-fairness \
+.PHONY: help check-uv setup setup-colab capture-environment smoke-model governance-lock storage-init storage-verify sync-upstream build-synthetic-pii build-membership run-cab score-cab report-cab-secondary annotation-packet annotation-review annotation-ai-suggest annotation-assisted-review annotation-freeze analysis-plan-check run-pii score-pii score-h5 privacy-audit-packet review-helpfulness privacy-ai-suggest privacy-assisted-review score-helpfulness score-adapter-utility compare-adapter-utility train-canary attack-canary token-length-check cab-quality-check ai-review-gate privacy-controls-smoke freeze-explain-sample run-explain report-explain freeze-robustness-sample build-robustness-perturbations run-robustness report-robustness run-stochastic report-stochastic demo-assets audit-evidence audit-privacy-receipts analyze-bbq-partial analyze-fairness \
 	download-data build-data build-bbq validate-data pilot run-bbq report-bbq score-fairness-descriptive \
 	infer-baseline infer-mitigation score annotate-export analyze explain \
 	privacy test lint demo reproduce-small
@@ -131,18 +131,6 @@ score-fairness-descriptive: ## Verify and summarize full CAB/BBQ runs with clust
 audit-evidence: ## Verify source hashes and list measured versus pending claims
 	@test -n "$(ROOT)" || { echo "Usage: make audit-evidence ROOT=/path"; exit 2; }
 	$(UV) run --frozen python -m analysis.evidence --root "$(ROOT)"
-
-prepare-rating-quality: ## Freeze a 48-card post hoc blind spot-check sample
-	@test -n "$(ROOT)" || { echo "Usage: make prepare-rating-quality ROOT=/path"; exit 2; }
-	$(UV) run --frozen python -m analysis.rating_quality prepare --root "$(ROOT)"
-
-review-rating-quality: ## Resume blind repeat scoring for the 48-card spot check
-	@test -n "$(ROOT)" || { echo "Usage: make review-rating-quality ROOT=/path"; exit 2; }
-	$(UV) run --frozen python -m analysis.rating_quality review --root "$(ROOT)"
-
-report-rating-quality: ## Compare blind repeat scores with frozen first-pass ratings
-	@test -n "$(ROOT)" || { echo "Usage: make report-rating-quality ROOT=/path"; exit 2; }
-	$(UV) run --frozen python -m analysis.rating_quality report --root "$(ROOT)"
 
 audit-privacy-receipts: ## Recheck E6 source hashes and recompute canary, utility, and PII exposure results
 	@test -n "$(ROOT)" || { echo "Usage: make audit-privacy-receipts ROOT=/path"; exit 2; }

@@ -11,10 +11,15 @@ make demo ROOT=/mounted/project
 Install the pinned `demo` dependency group once while online. The running app
 reads only `ROOT/demo_assets/bundle.json` and does not load models or call the
 network. The `demo-assets` target first verifies the fairness source hashes. The
-exporter copies allowlisted fields from the fairness, secondary CAB, explanation,
-robustness, and privacy aggregate files and records each source SHA-256. It does
+exporter copies allowlisted fields from the fairness, confirmatory CAB/BBQ,
+secondary CAB, explanation, robustness, stochastic, privacy, and privacy
+helpfulness aggregate files and records each source SHA-256. It does
 not copy raw prompts, model outputs, canaries, PII values, or private paths.
-`demo_assets/manifest.json` records the bundle hash and pending sections.
+`demo_assets/manifest.json` records the bundle hash and pending sections. Its
+status is `final_rating_decisions_included` only when confirmatory fairness and
+privacy helpfulness are included. Other missing sections remain listed in
+`pending_sections`; this status does not mean every planned validation was
+performed.
 
 The eight tabs track the PRD demo views. Dataset examples and side-by-side raw
 outputs stay unavailable until individual examples have been reviewed and
